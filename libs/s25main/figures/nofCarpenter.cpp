@@ -19,7 +19,8 @@ nofCarpenter::nofCarpenter(SerializedGameData& sgd, const unsigned obj_id) : nof
 
 void nofCarpenter::DrawWorking(DrawPoint drawPt)
 {
-    static constexpr helpers::EnumArray<DrawPoint, Nation> offsets = {{{30, 3}, {38, 3}, {30, 8}, {17, -2}, {38, 3}}};
+    static constexpr helpers::EnumArray<DrawPoint, Nation> offsets = {
+      {{30, 3}, {38, 3}, {30, 8}, {17, -2}, {38, 3}, {41, 2}}};
 
     unsigned now_id;
 

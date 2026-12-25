@@ -34,6 +34,7 @@
 #include "nodeObjs/noFighting.h"
 #include "nodeObjs/noFlag.h"
 #include "nodeObjs/noShip.h"
+#include "nodeObjs/noShipBuildingSite.h"
 #include "nodeObjs/noStaticObject.h"
 #include "gameData/BuildingConsts.h"
 #include "gameData/BuildingProperties.h"
@@ -535,6 +536,17 @@ void GameWorld::DestroyPlayerRests(const MapPoint pt, unsigned char newOwner, co
     noBase* no = GetNode(pt).obj;
     if(!no || no == exception)
         return;
+
+    // Unfinished ships cannot be continued outside of the owners territory and would block the point forever
+    if(no->GetGOT() == GO_Type::Shipbuildingsite)
+    {
+        if(!IsPlayerTerritory(pt, static_cast<const noShipBuildingSite*>(no)->GetPlayer() + 1))
+        {
+            DestroyNO(pt);
+            RecalcBQAroundPointBig(pt);
+        }
+        return;
+    }
 
     // Destroy only flags, buildings and building sites
     const NodalObjectType noType = no->GetType();

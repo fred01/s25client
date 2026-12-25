@@ -110,7 +110,7 @@ constexpr T nextEnumValue(T value)
 }
 
 std::array NATION_ORDER = {
-  Nation::Romans, Nation::Vikings, Nation::Japanese, Nation::Africans, Nation::Babylonians,
+  Nation::Romans, Nation::Vikings, Nation::Japanese, Nation::Africans, Nation::Babylonians, Nation::Slavs,
 };
 static_assert(NATION_ORDER.size() == helpers::NumEnumValues_v<Nation>);
 

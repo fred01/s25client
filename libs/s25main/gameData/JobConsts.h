@@ -37,6 +37,8 @@ public:
     constexpr JobSpriteData(bool fat, short jobBobId) : fat(fat), jobBobId(jobBobId) {}
     /// Get ID in Jobs.BOB file
     bool isFat() const { return fat; }
+    /// Return true if each nation has its own sprites (soldiers and scouts)
+    bool isNationSpecific() const { return jobBobId < 0; }
     /// Get ID in Jobs.BOB file
     unsigned short getBobId(Nation) const;
 };

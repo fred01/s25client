@@ -5,6 +5,36 @@
 #include "MilitaryConsts.h"
 #include <type_traits>
 
+namespace {
+/// Number of fight images per rank: 2 directions, attacking and 3x defending with 8 frames each
+constexpr unsigned NUM_FIGHT_IMGS_PER_RANK = 2 * (1 + 3) * 8;
+
+/// IDs for nations whose images are stored consecutively: [rank][direction][attacking, 3x defending][frame]
+helpers::MultiArray<FightAnimation, NUM_SOLDIER_RANKS, 2> makeConsecutiveFightAnimations(uint16_t nextId)
+{
+    helpers::MultiArray<FightAnimation, NUM_SOLDIER_RANKS, 2> result;
+    for(unsigned rank = 0; rank < NUM_SOLDIER_RANKS; rank++)
+    {
+        for(unsigned dir = 0; dir < 2; dir++)
+        {
+            FightAnimation& anim = result[rank][dir];
+            for(auto& id : anim.attacking)
+                id = nextId++;
+            for(unsigned type = 0; type < 3; type++)
+            {
+                for(unsigned frame = 0; frame < 8; frame++)
+                    anim.defending[type][frame] = nextId++;
+            }
+        }
+    }
+    return result;
+}
+
+/// First image of the slavic soldiers in rom_bobs
+constexpr uint16_t FIRST_SLAVIC_FIGHT_IMG = 2140;
+constexpr uint16_t FIRST_SLAVIC_HIT_IMG = FIRST_SLAVIC_FIGHT_IMG + NUM_SOLDIER_RANKS * NUM_FIGHT_IMGS_PER_RANK;
+} // namespace
+
 const helpers::EnumArray<helpers::MultiArray<FightAnimation, NUM_SOLDIER_RANKS, 2>, Nation> FIGHT_ANIMATIONS = []() {
     std::remove_const_t<decltype(FIGHT_ANIMATIONS)> result;
     result[Nation::Africans] = {{// Private (Rank 0)
@@ -237,6 +267,7 @@ const helpers::EnumArray<helpers::MultiArray<FightAnimation, NUM_SOLDIER_RANKS, 
                                       {{2106, 2107, 2108, 2109, 2110, 2111, 2112, 2113},
                                        {2114, 2115, 2116, 2117, 2118, 2119, 2120, 2121},
                                        {2122, 2123, 2124, 2125, 2126, 2127, 2128, 2129}}}}}};
+    result[Nation::Slavs] = makeConsecutiveFightAnimations(FIRST_SLAVIC_FIGHT_IMG);
     return result;
 }();
 
@@ -245,4 +276,6 @@ const helpers::EnumArray<std::array<uint16_t, NUM_SOLDIER_RANKS>, Nation> HIT_SO
    {1143, 1145, 1147, 1149, 1147},
    {895, 897, 899, 901, 899},
    {1372, 1374, 1376, 1378, 1380},
-   {2130, 2132, 2134, 2136, 2138}}};
+   {2130, 2132, 2134, 2136, 2138},
+   {FIRST_SLAVIC_HIT_IMG, FIRST_SLAVIC_HIT_IMG + 2, FIRST_SLAVIC_HIT_IMG + 4, FIRST_SLAVIC_HIT_IMG + 6,
+    FIRST_SLAVIC_HIT_IMG + 8}}};

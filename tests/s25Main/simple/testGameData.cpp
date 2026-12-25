@@ -3,10 +3,16 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "helpers/EnumRange.h"
+#include "helpers/Range.h"
 #include "gameTypes/GameTypesOutput.h"
 #include "gameData/BuildingConsts.h"
 #include "gameData/BuildingProperties.h"
+#include "gameData/DoorConsts.h"
 #include "gameData/JobConsts.h"
+#include "gameData/MilitaryConsts.h"
+#include "gameData/NationConsts.h"
+#include "gameData/ShieldConsts.h"
+#include "gameData/ShipNames.h"
 #include "gameData/ToolConsts.h"
 #include <boost/preprocessor/seq/for_each.hpp>
 #include <boost/preprocessor/stringize.hpp>
@@ -49,6 +55,44 @@ BOOST_AUTO_TEST_CASE(NationSpecificJobBobs)
                != JOB_SPRITE_CONSTS[Job::Scout].getBobId(Nation::Africans));
     BOOST_TEST(JOB_SPRITE_CONSTS[Job::Scout].getBobId(Nation::Vikings)
                < JOB_SPRITE_CONSTS[Job::Scout].getBobId(Nation::Babylonians));
+    // Each new nation has its own block after the previous one
+    BOOST_TEST(JOB_SPRITE_CONSTS[Job::Scout].getBobId(Nation::Babylonians)
+               < JOB_SPRITE_CONSTS[Job::Private].getBobId(Nation::Slavs));
+}
+
+// Missing initializers of tables indexed by nation are silently zero, so check them when adding a nation
+BOOST_AUTO_TEST_CASE(NationTablesAreComplete)
+{
+    for(const auto nation : helpers::enumRange<Nation>())
+    {
+        BOOST_TEST_INFO_SCOPE("Nation " << rttr::enum_cast(nation));
+        BOOST_TEST_REQUIRE(NationNames[nation]);
+        for(const char* shipName : ship_names[nation])
+            BOOST_TEST(shipName);
+        for(const auto i : helpers::range(NUM_MILITARY_BLDS))
+        {
+            BOOST_TEST(NUM_TROOPS[nation][i] > 0);
+            BOOST_TEST(NUM_GOLDS[nation][i] > 0);
+            BOOST_TEST(NUM_ARMOR[nation][i] > 0);
+            BOOST_TEST((TROOPS_FLAG_OFFSET[nation][i] != DrawPoint(0, 0)));
+            BOOST_TEST((BORDER_FLAG_OFFSET[nation][i] != DrawPoint(0, 0)));
+        }
+        BOOST_TEST((TROOPS_FLAG_HQ_OFFSET[nation] != DrawPoint(0, 0)));
+        BOOST_TEST(DOOR_CONSTS[nation][BuildingType::Headquarters] != 0);
+        BOOST_TEST((BUILDING_SIGN_CONSTS[nation][BuildingType::Barracks] != DrawPoint(0, 0)));
+        BOOST_TEST((BUILDING_ARMOR_SIGN_CONSTS[nation][BuildingType::Barracks] != DrawPoint(0, 0)));
+        BOOST_TEST(BUILDING_SMOKE_CONSTS[nation][BuildingType::Bakery].type != 0);
+        BOOST_TEST((SHIELD_TYPES[nation] == GoodType::ShieldRomans) == (nation == Nation::Romans));
+        for(const auto rank : helpers::range(NUM_SOLDIER_RANKS))
+        {
+            BOOST_TEST(HIT_SOLDIERS[nation][rank] != 0);
+            for(const auto& anim : FIGHT_ANIMATIONS[nation][rank])
+            {
+                BOOST_TEST(anim.attacking[0] != 0);
+                BOOST_TEST(anim.defending[2][7] != 0);
+            }
+        }
+    }
 }
 
 BOOST_AUTO_TEST_CASE(ProductionBuildingsAreNobUsual)

@@ -10,6 +10,7 @@
 #include "figures/nofPassiveSoldier.h"
 #include "worldFixtures/WorldWithGCExecution.h"
 #include "world/BuildingRanges.h"
+#include "gameData/BuildingConsts.h"
 #include "gameData/MilitaryConsts.h"
 #include "gameData/SettingTypeConv.h"
 #include <boost/test/unit_test.hpp>
@@ -50,6 +51,8 @@ struct BuildingRangesFixture : public WorldWithGCExecution<1, 80, 40>
 
     nobMilitary& CreateOccupiedMilitaryBld(BuildingType bldType, MapPoint pos, unsigned numSoldiers)
     {
+        // The building factory does not check this, so make sure the place is actually valid
+        BOOST_TEST_REQUIRE(canUseBq(world.GetBQ(pos, 0), BUILDING_SIZE[bldType]));
         auto* bld = dynamic_cast<nobMilitary*>(BuildingFactory::CreateBuilding(world, bldType, pos, 0, Nation::Romans));
         BOOST_TEST_REQUIRE(bld);
         for(unsigned i = 0; i < numSoldiers; i++)
@@ -151,8 +154,11 @@ BOOST_FIXTURE_TEST_CASE(AttackDistanceMatchesAvailableSoldiers, BuildingRangesFi
 
 BOOST_FIXTURE_TEST_CASE(MilitaryBuildingWithoutOwnTerritory, BuildingRangesFixture)
 {
-    // Next to the HQ the HQ holds all the land of the barracks
-    const MapPoint bldPos = world.GetNeighbour(hqPos, Direction::West);
+    // Close to a fortress the fortress holds all the land of the barracks
+    const MapPoint fortressPos = East(hqPos, 7);
+    CreateOccupiedMilitaryBld(BuildingType::Fortress, fortressPos, 1);
+    const MapPoint bldPos = East(fortressPos, 2);
+    BOOST_TEST_REQUIRE(world.CalcDistance(fortressPos, bldPos) + MILITARY_RADIUS[0] <= MILITARY_RADIUS[3]);
     nobMilitary& bld = CreateOccupiedMilitaryBld(BuildingType::Barracks, bldPos, 1);
 
     const BuildingRanges ranges(world, bld);

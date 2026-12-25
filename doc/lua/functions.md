@@ -187,7 +187,7 @@ Hence these methods are available in settings and game stage.
 Return the players name.
 
 **GetNation()**  
-Return the nation, one of `NAT_AFRICANS, NAT_JAPANESE, NAT_ROMANS, NAT_VIKINGS, NAT_BABYLONIANS`
+Return the nation, one of `NAT_AFRICANS, NAT_JAPANESE, NAT_ROMANS, NAT_VIKINGS, NAT_BABYLONIANS, NAT_SLAVS`
 
 **GetTeam()**  
 Return the players team, one of `TM_NONE, TM_RANDOM, TM_TEAM1, TM_TEAM2, TM_TEAM3, TM_TEAM4, TM_TEAM1TO2, TM_TEAM1TO3, TM_TEAM1TO4`  

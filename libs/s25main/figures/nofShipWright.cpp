@@ -62,14 +62,8 @@ void nofShipWright::HandleDerivedEvent(const unsigned /*id*/)
                 // Besitze ich noch ein Schiff, was gebaut werden muss?
                 for(const auto& pt : possiblePts)
                 {
-                    noBase* obj = world->GetNode(pt).obj;
-
-                    if(!obj)
-                        continue;
-
                     // Our ship
-                    if(obj->GetGOT() == GO_Type::Shipbuildingsite
-                       && static_cast<noShipBuildingSite*>(obj)->GetPlayer() == player)
+                    if(world->GetGOT(pt) == GO_Type::Shipbuildingsite && CanWorkOnShipAt(pt))
                     {
                         if(world->FindHumanPath(flagPos, pt, SHIPWRIGHT_WALKING_DISTANCE))
                             available_points.push_back(pt);
@@ -82,7 +76,8 @@ void nofShipWright::HandleDerivedEvent(const unsigned /*id*/)
                     for(const auto& pt : possiblePts)
                     {
                         // Dieser Punkt geeignet?
-                        if(IsPointGood(pt) && world->FindHumanPath(flagPos, pt, SHIPWRIGHT_WALKING_DISTANCE))
+                        if(IsPointGoodForNewShip(*world, pt, player)
+                           && world->FindHumanPath(flagPos, pt, SHIPWRIGHT_WALKING_DISTANCE))
                             available_points.push_back(pt);
                     }
                 }
@@ -165,21 +160,39 @@ void nofShipWright::StartWalkingToShip()
     workplace->StopNotWorking();
 }
 
-/// Ist ein bestimmter Punkt auf der Karte für den Schiffsbau geeignet
 /// poc: differene to original game: points at a sea which cant have a harbor are invalid (original as long as there is
 /// 1 harborpoint at any sea on the map any sea is valid)
-bool nofShipWright::IsPointGood(const MapPoint pt) const
+bool nofShipWright::IsPointGoodForNewShip(const GameWorld& world, const MapPoint pt, const unsigned char player)
 {
+    // Only inside our own territory
+    if(!world.IsPlayerTerritory(pt, player + 1) || !world.IsCoastalPointToSeaWithHarbor(pt))
+        return false;
+
     // Auf Wegen nicht bauen
     for(const auto dir : helpers::EnumRange<Direction>{})
     {
-        if(world->GetPointRoad(pt, dir) != PointRoad::None)
+        if(world.GetPointRoad(pt, dir) != PointRoad::None)
             return false;
     }
 
-    return (world->IsPlayerTerritory(pt) && world->IsCoastalPointToSeaWithHarbor(pt)
-            && (world->GetNO(pt)->GetType() == NodalObjectType::Environment
-                || world->GetNO(pt)->GetType() == NodalObjectType::Nothing));
+    // Only on free points or decorations, but not on other ships
+    const noBase* obj = world.GetNO(pt);
+    if(obj->GetGOT() == GO_Type::Shipbuildingsite
+       || (obj->GetType() != NodalObjectType::Environment && obj->GetType() != NodalObjectType::Nothing))
+        return false;
+
+    // A ship reduces the BQ of points within a radius of 2 which would turn harbor spots into house spots
+    const auto isHarborPoint = [&world](const MapPoint curPt, unsigned) {
+        return static_cast<bool>(world.GetHarborPointID(curPt));
+    };
+    return !world.CheckPointsInRadius(pt, 2, isHarborPoint, true);
+}
+
+bool nofShipWright::CanWorkOnShipAt(const MapPoint pt) const
+{
+    if(const auto* shipSite = world->GetSpecObj<noShipBuildingSite>(pt))
+        return shipSite->GetPlayer() == player && world->IsPlayerTerritory(pt, player + 1);
+    return IsPointGoodForNewShip(*world, pt, player);
 }
 
 void nofShipWright::WalkToWorkpoint()
@@ -194,7 +207,7 @@ void nofShipWright::WalkToWorkpoint()
     }
     const auto dir = world->FindHumanPath(pos, curShipBuildPos, 20);
     // Weg suchen und gucken ob der Punkt noch in Ordnung ist
-    if(!dir || (!IsPointGood(curShipBuildPos) && world->GetGOT(curShipBuildPos) != GO_Type::Shipbuildingsite))
+    if(!dir || !CanWorkOnShipAt(curShipBuildPos))
     {
         // Punkt freigeben
         world->SetReserved(curShipBuildPos, false);
@@ -252,19 +265,16 @@ void nofShipWright::WorkAborted()
 /// Der Schiffsbauer hat einen Bauschritt bewältigt und geht wieder zurück zum Haus
 void nofShipWright::WorkFinished()
 {
+    // The point might have become invalid while we were working, e.g. by losing the territory
+    if(!CanWorkOnShipAt(pos))
+        return;
+
     // Befindet sich an dieser Stelle schon ein Schiff oder müssen wir es erst noch hinsetzen?
     if(world->GetGOT(pos) != GO_Type::Shipbuildingsite)
     {
         // Ggf Zierobjekte löschen
-        auto* obj = world->GetSpecObj<noBase>(pos);
-        if(obj)
-        {
-            if(obj->GetType() != NodalObjectType::Environment)
-                // Mittlerweile wurde anderes Objekt hierhin gesetzt --> können kein Schiff mehr bauen
-                return;
-
+        if(world->GetNode(pos).obj)
             world->DestroyNO(pos);
-        }
 
         // Baustelle setzen
         world->SetNO(pos, new noShipBuildingSite(pos, player));

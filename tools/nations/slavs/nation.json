@@ -1,0 +1,100 @@
+{
+  "name": "Slavs",
+  "nation_index": 5,
+  "first_fight_id": 2140,
+  "first_overlay_id": 3000,
+  "mill_hub": [
+    -17,
+    -27
+  ],
+  "placement": {
+    "Headquarters": {
+      "scale": 0.3,
+      "door_y": 14
+    },
+    "Fortress": {
+      "scale": 0.31,
+      "door_y": 11
+    },
+    "HarborBuilding": {
+      "scale": 0.3,
+      "door_y": 10
+    },
+    "Farm": {
+      "scale": 0.27,
+      "door_y": 11
+    },
+    "PigFarm": {
+      "scale": 0.27,
+      "door_y": 10
+    },
+    "DonkeyBreeder": {
+      "scale": 0.27,
+      "door_y": 9
+    },
+    "Shipyard": {
+      "scale": 0.27,
+      "door_y": 11
+    },
+    "Catapult": {
+      "door_y": 10
+    }
+  },
+  "style": "medieval SLAVIC / early RUS nation: log cabins (izba) of round golden-brown logs with interlocked log corners, steep gabled roofs of silvery-grey wooden shingles, carved pale wooden window frames and roof-ridge horse heads, tented (shatyor) roofs, a few green-shingled onion domes with small gold tips, palisades of sharpened logs, small accents of red and white painted ornament. It must look clearly different from Vikings: warm honey-coloured logs, carved lace woodwork, tent roofs and onion domes, no dragon heads, no turf roofs",
+  "sheets": {
+    "s1": {
+      "Headquarters": "headquarters: grand princely wooden terem palace, several storeys, tent roof tower and two green onion domes with gold tips, covered porch",
+      "Barracks": "barracks: tiny low log blockhouse behind a short palisade, with a bare thin vertical flag pole, no flag on it",
+      "Guardhouse": "guardhouse: small two-storey log blockhouse with overhanging upper floor and a bare thin flag pole, no flag",
+      "Watchtower": "watchtower: tall square log tower with overhanging gallery and tented roof, bare thin flag pole on top, no flag",
+      "Fortress": "fortress: large wooden kremlin, log walls with four stout log corner towers with tent roofs, gate, bare flag pole, no flag",
+      "LookoutTower": "lookout tower: very slim tall open scaffold tower of thin logs with ladder and a small roofed platform",
+      "Storehouse": "storehouse: big two-storey log barn with wide roof and loading arches",
+      "HarborBuilding": "harbour house: large log warehouse with crane and one tall log lighthouse tower with an open empty fire basket on top, no flame"
+    },
+    "s2": {
+      "Woodcutter": "woodcutter's hut: small log hut, chopping block with axe, firewood pile",
+      "Fishery": "fisherman's hut: small log hut with drying nets and fish on a rack",
+      "Quarry": "stonemason's hut: small log hut with pile of white cut stones",
+      "Forester": "forester's hut: small log hut with little spruce saplings beside it",
+      "Hunter": "hunter's hut: small log hut with antlers over the gable and stretched hide",
+      "Well": "well: little log-framed well with shingled roof on two posts, windlass and bucket, tiny",
+      "Sawmill": "sawmill: medium log building with open sawing shed, planks and logs stacked",
+      "Slaughterhouse": "slaughterhouse: medium log house with hanging hams under an awning"
+    },
+    "s3": {
+      "Brewery": "brewery: medium log house with big wooden barrels and brick chimney, no smoke",
+      "Armory": "armoury smithy: medium log smithy with open forge, brick chimney without smoke, shields and swords on the wall",
+      "Metalworks": "metalworks: medium log workshop with anvil and tools under a porch",
+      "Ironsmelter": "iron smelter: medium log house with clay domed furnace and chimney, no smoke",
+      "Mill": "windmill body: tall log post-mill with tent roof, WITHOUT any sails or blades (sails are added separately)",
+      "Bakery": "bakery: medium log house with big whitewashed clay oven and chimney, no smoke, bread loaves on a bench",
+      "Mint": "mint: medium stone-and-log house with chimney, no smoke, chest of gold coins",
+      "Catapult": "catapult platform: low round log-walled bastion with a completely flat empty plank top, no catapult on it"
+    },
+    "s4": {
+      "GraniteMine": "granite mine: small timbered mine entrance in a rocky mound, grey rocks",
+      "CoalMine": "coal mine: the same timbered mine entrance in a rocky mound, black coal pile",
+      "IronMine": "iron ore mine: the same timbered mine entrance in a rocky mound, rusty red ore pile",
+      "GoldMine": "gold mine: the same timbered mine entrance in a rocky mound, yellow gold ore pile",
+      "PigFarm": "pig farm: wide log sty with large empty fenced earth yard in front, no animals",
+      "Farm": "farm: wide log farmhouse with big barn, hay and sheaves, yard",
+      "DonkeyBreeder": "donkey stable: wide log stable with fenced yard and hay, no animals",
+      "Shipyard": "shipyard: large log boathouse with open front, planks, ropes, anchor, no ship"
+    },
+    "s5": {
+      "Skinner": "skinner's hut: small log hut with raw hides on wooden frames",
+      "Vineyard": "vineyard keeper's house: small log house with grape vines on a trellis",
+      "Winery": "winery: medium log house with wooden wine press and barrels, grapes",
+      "Temple": "temple: medium wooden sanctuary with small green onion dome and carved wooden idols at the entrance",
+      "Tannery": "tannery: medium log house with tanning vats and hanging leather",
+      "LeatherWorks": "leather workshop: medium log house with leather armour and saddles on a stand",
+      "Charburner": "charcoal burner: earth-covered smoking-free charcoal mound beside a small log hut",
+      "BoundaryStone": "NOT a building: a single short carved wooden boundary idol post with a bearded face, on a small stone base, tiny"
+    }
+  },
+  "purple": [
+    "Vineyard",
+    "Winery"
+  ]
+}

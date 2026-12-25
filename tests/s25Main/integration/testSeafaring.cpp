@@ -4,11 +4,13 @@
 
 #include "GamePlayer.h"
 #include "PointOutput.h"
+#include "RttrForeachPt.h"
 #include "Ware.h"
 #include "buildings/noBuildingSite.h"
 #include "buildings/nobHarborBuilding.h"
 #include "buildings/nobShipYard.h"
 #include "factories/BuildingFactory.h"
+#include "figures/nofShipWright.h"
 #include "helpers/IdRange.h"
 #include "helpers/Range.h"
 #include "pathfinding/FindPathForRoad.h"
@@ -19,6 +21,8 @@
 #include "worldFixtures/terrainHelpers.h"
 #include "world/MapLoader.h"
 #include "nodeObjs/noShip.h"
+#include "nodeObjs/noShipBuildingSite.h"
+#include "gameData/MilitaryConsts.h"
 #include "gameTypes/GameTypesOutput.h"
 #include "rttr/test/testHelpers.hpp"
 #include <boost/test/unit_test.hpp>
@@ -49,6 +53,32 @@ std::set<const noRoadNode*> toHarbors(const std::vector<nobHarborBuilding::ShipC
     std::transform(connections.begin(), connections.end(), std::inserter(res, res.begin()),
                    [](const auto& con) { return con.dest; });
     return res;
+}
+
+/// Return all coastal points (to a sea with harbors) whose node belongs to the given owner (0 = unowned)
+std::vector<MapPoint> getCoastalPoints(const GameWorld& world, const unsigned char owner)
+{
+    std::vector<MapPoint> result;
+    RTTR_FOREACH_PT(MapPoint, world.GetSize())
+    {
+        if(world.GetNode(pt).owner == owner && world.IsCoastalPointToSeaWithHarbor(pt))
+            result.push_back(pt);
+    }
+    return result;
+}
+
+unsigned getMinHarborPointDistance(const GameWorld& world, const MapPoint pt)
+{
+    unsigned result = std::numeric_limits<unsigned>::max();
+    for(const auto hbId : helpers::idRange<HarborId>(world.GetNumHarborPoints()))
+        result = std::min(result, world.CalcDistance(pt, world.GetHarborPoint(hbId)));
+    return result;
+}
+
+void placeShipBuildingSite(GameWorld& world, const MapPoint pt, const unsigned char player)
+{
+    world.SetNO(pt, new noShipBuildingSite(pt, player));
+    world.RecalcBQAroundPointBig(pt);
 }
 } // namespace
 
@@ -191,6 +221,150 @@ BOOST_FIXTURE_TEST_CASE(ShipBuilding, SeaWorldWithGCExecution<>)
     noShip* ship = player.GetShipByID(0);
     BOOST_TEST_REQUIRE(ship);
     BOOST_TEST_REQUIRE(player.GetShipID(*ship) == 0u);
+    // Ship was built in our territory and away from harbor spots
+    BOOST_TEST(world.IsPlayerTerritory(ship->GetPos(), curPlayer + 1));
+    BOOST_TEST(getMinHarborPointDistance(world, ship->GetPos()) > 2u);
+}
+
+BOOST_FIXTURE_TEST_CASE(ShipWrightOnlyStartsShipsInOwnTerritory, SeaWorldWithGCExecution<>)
+{
+    const auto isPointGood = [this](const MapPoint pt, const unsigned char player) {
+        return nofShipWright::IsPointGoodForNewShip(world, pt, player);
+    };
+    // Player 0 is at the top, player 1 left, player 2 right. The bottom land is unowned
+    const std::vector<MapPoint> ownPts = getCoastalPoints(world, 1);
+    const std::vector<MapPoint> enemyPts = getCoastalPoints(world, 2);
+    const std::vector<MapPoint> unownedPts = getCoastalPoints(world, 0);
+    BOOST_TEST_REQUIRE(!ownPts.empty());
+    BOOST_TEST_REQUIRE(!enemyPts.empty());
+    BOOST_TEST_REQUIRE(!unownedPts.empty());
+
+    std::vector<MapPoint> goodPts;
+    for(const MapPoint pt : ownPts)
+    {
+        BOOST_TEST_INFO("pt: " << pt);
+        BOOST_TEST(!isPointGood(pt, 1));
+        BOOST_TEST(!isPointGood(pt, 2));
+        if(isPointGood(pt, 0))
+        {
+            // Not on border nodes
+            BOOST_TEST(world.IsPlayerTerritory(pt, 1));
+            goodPts.push_back(pt);
+        }
+    }
+    BOOST_TEST_REQUIRE(!goodPts.empty());
+
+    for(const MapPoint pt : enemyPts)
+    {
+        BOOST_TEST_INFO("pt: " << pt);
+        BOOST_TEST(!isPointGood(pt, 0));
+    }
+    for(const MapPoint pt : unownedPts)
+    {
+        BOOST_TEST_INFO("pt: " << pt);
+        BOOST_TEST(!isPointGood(pt, 0));
+        BOOST_TEST(!isPointGood(pt, 1));
+        BOOST_TEST(!isPointGood(pt, 2));
+    }
+
+    // Do not start a new ship on an existing one, neither ours nor that of another player
+    const MapPoint shipPt = goodPts.front();
+    placeShipBuildingSite(world, shipPt, 1);
+    BOOST_TEST(!isPointGood(shipPt, 0));
+    world.DestroyNO(shipPt);
+    placeShipBuildingSite(world, shipPt, 0);
+    BOOST_TEST(!isPointGood(shipPt, 0));
+}
+
+BOOST_FIXTURE_TEST_CASE(ShipWrightKeepsHarborSpotsFree, SeaWorldWithGCExecution<>)
+{
+    const auto isPointGood = [this](const MapPoint pt) { return nofShipWright::IsPointGoodForNewShip(world, pt, 0); };
+    const MapPoint hbPos = world.GetHarborPoint(HarborId(1));
+    BOOST_TEST_REQUIRE(world.GetBQ(hbPos, 0) == BuildingQuality::Harbor);
+
+    // There are coastal points in our territory next to the harbor spot, but none may be used
+    unsigned numCoastalPtsNearHarbor = 0;
+    for(const MapPoint pt : world.GetPointsInRadiusWithCenter(hbPos, 2))
+    {
+        if(!world.IsPlayerTerritory(pt, 1) || !world.IsCoastalPointToSeaWithHarbor(pt))
+            continue;
+        ++numCoastalPtsNearHarbor;
+        BOOST_TEST_INFO("pt: " << pt);
+        BOOST_TEST(!isPointGood(pt));
+    }
+    BOOST_TEST_REQUIRE(numCoastalPtsNearHarbor > 0u);
+
+    // A ship on any allowed point keeps all harbor spots as they are
+    std::vector<BuildingQuality> harborBQs;
+    for(const auto hbId : helpers::idRange<HarborId>(world.GetNumHarborPoints()))
+        harborBQs.push_back(world.GetNode(world.GetHarborPoint(hbId)).bq);
+    unsigned numGoodPts = 0;
+    RTTR_FOREACH_PT(MapPoint, world.GetSize())
+    {
+        if(!isPointGood(pt))
+            continue;
+        ++numGoodPts;
+        placeShipBuildingSite(world, pt, 0);
+        for(const auto hbId : helpers::idRange<HarborId>(world.GetNumHarborPoints()))
+        {
+            BOOST_TEST_INFO("ship: " << pt << ", harbor: " << hbId);
+            BOOST_TEST(world.GetNode(world.GetHarborPoint(hbId)).bq == harborBQs[hbId.value() - 1]);
+        }
+        world.DestroyNO(pt);
+        world.RecalcBQAroundPointBig(pt);
+    }
+    BOOST_TEST(numGoodPts > 0u);
+}
+
+BOOST_FIXTURE_TEST_CASE(UnfinishedShipRemovedOnTerritoryLoss, SeaWorldWithGCExecution<>)
+{
+    const auto isPointGood = [this](const MapPoint pt) { return nofShipWright::IsPointGoodForNewShip(world, pt, 0); };
+    // The harbor at the inner lake keeps part of the territory when the HQ is destroyed
+    const MapPoint innerHbPos = world.GetHarborPoint(HarborId(2));
+    BOOST_TEST_REQUIRE(
+      BuildingFactory::CreateBuilding(world, BuildingType::HarborBuilding, innerHbPos, curPlayer, Nation::Romans));
+
+    MapPoint lostShipPt = MapPoint::Invalid();
+    MapPoint keptShipPt = MapPoint::Invalid();
+    RTTR_FOREACH_PT(MapPoint, world.GetSize())
+    {
+        if(!isPointGood(pt))
+            continue;
+        const unsigned distance = world.CalcDistance(pt, innerHbPos);
+        if(distance > HARBOR_RADIUS + 2)
+            lostShipPt = pt;
+        else if(distance + 2 < HARBOR_RADIUS)
+            keptShipPt = pt;
+    }
+    BOOST_TEST_REQUIRE(lostShipPt.isValid());
+    BOOST_TEST_REQUIRE(keptShipPt.isValid());
+
+    // A ship at the outer harbor spot as could have been started before. It turns the harbor spot into a house spot
+    const MapPoint outerHbPos = world.GetHarborPoint(HarborId(1));
+    MapPoint blockingShipPt = MapPoint::Invalid();
+    for(unsigned i = 0; i < 12; ++i)
+    {
+        const MapPoint pt = world.GetNeighbour2(outerHbPos, i);
+        if(world.IsPlayerTerritory(pt, 1) && world.IsCoastalPointToSeaWithHarbor(pt) && !world.GetNode(pt).obj)
+            blockingShipPt = pt;
+    }
+    BOOST_TEST_REQUIRE(blockingShipPt.isValid());
+
+    placeShipBuildingSite(world, lostShipPt, 0);
+    placeShipBuildingSite(world, keptShipPt, 0);
+    placeShipBuildingSite(world, blockingShipPt, 0);
+    BOOST_TEST_REQUIRE(world.GetNode(outerHbPos).bq == BuildingQuality::House);
+
+    world.DestroyNO(world.GetPlayer(curPlayer).GetHQPos());
+    BOOST_TEST_REQUIRE(!world.IsPlayerTerritory(lostShipPt, 1));
+    BOOST_TEST_REQUIRE(!world.IsPlayerTerritory(blockingShipPt, 1));
+    BOOST_TEST_REQUIRE(world.IsPlayerTerritory(keptShipPt, 1));
+
+    BOOST_TEST(world.GetGOT(lostShipPt) == GO_Type::Nothing);
+    BOOST_TEST(world.GetGOT(blockingShipPt) == GO_Type::Nothing);
+    BOOST_TEST(world.GetGOT(keptShipPt) == GO_Type::Shipbuildingsite);
+    // Harbor spot is usable again
+    BOOST_TEST(world.GetNode(outerHbPos).bq == BuildingQuality::Harbor);
 }
 
 template<unsigned T_numPlayers = 3, unsigned T_hbId = 1, unsigned T_width = SeaWorldDefault::width,
