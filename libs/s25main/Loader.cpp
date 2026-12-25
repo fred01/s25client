@@ -707,8 +707,11 @@ void Loader::fillCaches()
                     const auto& spriteData = JOB_SPRITE_CONSTS[Job(job)];
                     const libsiedler2::ImgDir imgDir = toImgDir(dir);
 
-                    bmp.add(dynamic_cast<glArchivItem_Bitmap_Player*>(
-                      bob_jobs->getBody(spriteData.isFat(), imgDir, ani_step)));
+                    if(!spriteData.isNationSpecific() || !HAS_COMPLETE_SOLDIER_SPRITES[nation])
+                    {
+                        bmp.add(dynamic_cast<glArchivItem_Bitmap_Player*>(
+                          bob_jobs->getBody(spriteData.isFat(), imgDir, ani_step)));
+                    }
                     auto overlay =
                       bob_jobs->getOverlay(spriteData.getBobId(Nation(nation)), spriteData.isFat(), imgDir, ani_step);
                     bmp.add(dynamic_cast<glArchivItem_Bitmap_Player*>(overlay.first), overlay.second);

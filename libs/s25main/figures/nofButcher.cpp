@@ -19,7 +19,8 @@ nofButcher::nofButcher(SerializedGameData& sgd, const unsigned obj_id) : nofWork
 
 void nofButcher::DrawWorking(DrawPoint drawPt)
 {
-    static constexpr helpers::EnumArray<DrawPoint, Nation> offsets = {{{38, 2}, {-3, 5}, {21, -1}, {26, -5}, {-7, 2}}};
+    static constexpr helpers::EnumArray<DrawPoint, Nation> offsets = {
+      {{38, 2}, {-3, 5}, {21, -1}, {26, -5}, {-7, 2}, {48, 4}}};
 
     unsigned now_id;
 

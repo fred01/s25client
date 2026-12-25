@@ -22,7 +22,8 @@ nofVintner::nofVintner(SerializedGameData& sgd, const unsigned obj_id) : nofWork
 
 void nofVintner::DrawWorking(DrawPoint drawPt)
 {
-    constexpr helpers::EnumArray<DrawPoint, Nation> offsets = {{{13, -22}, {19, 6}, {-14, 16}, {4, -20}, {-19, 12}}};
+    constexpr helpers::EnumArray<DrawPoint, Nation> offsets = {
+      {{13, -22}, {19, 6}, {-14, 16}, {4, -20}, {-19, 12}, {24, 10}}};
 
     unsigned now_id = GAMECLIENT.Interpolate(136, current_ev);
 

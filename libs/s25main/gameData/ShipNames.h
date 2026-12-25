@@ -92,6 +92,14 @@ constexpr helpers::EnumArray<std::array<const char*, 55>, Nation> ship_names = {
     "Susa",
     "Rayy",
     "Pa-Rasit",
-    "Spi-Keone"}}};
+    "Spi-Keone"},
+   /* Slavs */
+   {"Lada",      "Ladoga",    "Zhar-Ptitsa", "Sadko",    "Lybed",       "Rusalka",  "Vesna",     "Zarya",
+    "Volkhova",  "Belyana",   "Mokosh",      "Lel",      "Snegurochka", "Vasilisa", "Zlata",     "Milana",
+    "Bogdana",   "Yaroslava", "Svetlana",    "Lyudmila", "Vesela",      "Zabava",   "Predslava", "Dobrava",
+    "Miroslava", "Rogneda",   "Olga",        "Radmila",  "Slavyana",    "Berezka",  "Varvara",   "Marya",
+    "Morevna",   "Chayka",    "Lastochka",   "Utitsa",   "Gorlitsa",    "Sokol",    "Krechet",   "Volna",
+    "Zvezda",    "Iskra",     "Ryabina",     "Kalina",   "Ivolga",      "Onega",    "Neva",      "Desna",
+    "Oka",       "Dvina",     "Pechora",     "Ilmen",    "Kitezh",      "Buyan",    "Zorka"}}};
 
 //{"FloSoftius", "Demophobius", "Olivianus", "Spikeonius", "Nastius"};

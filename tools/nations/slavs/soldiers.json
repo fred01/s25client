@@ -1,0 +1,14 @@
+{
+  "private": {"coat": "#e0d2b0", "skirt": "#e0d2b0", "belt": "#1040ff", "sleeve": "#e0d2b0", "skin": "#e8b088", "beard": "#a86a30", "trousers": "#705038", "boots": "#c0a070",
+    "hat": {"type": "fur", "color": "#1040ff", "rim": "#5a3a20"}, "weapon": "axe", "shield": {"type": "round", "color": "#1040ff", "rim": "#6a4420", "boss": "#c8ccd0"}},
+  "privatefirstclass": {"coat": "#b02818", "skirt": "#b02818", "belt": "#e8c050", "sleeve": "#b02818", "skin": "#e8b088", "beard": "#8a4a20", "trousers": "#58483c", "boots": "#482410",
+    "hat": {"type": "helmet", "color": "#98a0a8", "rim": "#707880"}, "weapon": "spear", "shield": {"type": "kite", "color": "#1040ff", "rim": "#e8e0c8", "boss": "#e8e0c8"}},
+  "sergeant": {"coat": "#6c747c", "skirt": "#b02818", "belt": "#6a3a20", "sleeve": "#6c747c", "skin": "#e8b088", "beard": "#b87838", "trousers": "#58483c", "boots": "#4a2410",
+    "hat": {"type": "helmet", "color": "#c0c8d0", "rim": "#d8a830", "tip": "#1040ff"}, "weapon": "sword", "shield": {"type": "kite", "color": "#1040ff", "rim": "#d8a830", "boss": "#e8c050"}},
+  "officer": {"coat": "#8c949c", "chest": "#d8a830", "skirt": "#a02414", "belt": "#d8a830", "sleeve": "#a02414", "forearm": "#b0b8c0", "shoulders": "#b0b8c0", "skin": "#e8b088", "beard": "#6a3c1c", "trousers": "#40281c", "boots": "#a02414", "cloak": "#1040ff",
+    "hat": {"type": "helmet", "color": "#d0d8e0", "rim": "#d8a830", "aventail": "#808890", "tip": "#d02818"}, "weapon": "sword"},
+  "general": {"leap": true, "coat": "#e0a828", "chest": "#fff0a0", "skirt": "#c02818", "belt": "#c02818", "sleeve": "#c02818", "forearm": "#e0a828", "shoulders": "#f0c848", "skin": "#e8b088", "beard": "#d8d4c8", "trousers": "#40281c", "boots": "#c02818", "cloak": "#1040ff",
+    "hat": {"type": "helmet", "color": "#f0c040", "rim": "#fff0a0", "aventail": "#c08820", "tip": "#1040ff"}, "weapon": "sword"},
+  "scout": {"coat": "#5c7a34", "skirt": "#5c7a34", "belt": "#6a3a20", "sleeve": "#e0d2b0", "skin": "#e8b088", "beard": "#a86a30", "trousers": "#705038", "boots": "#482410", "cloak": "#1040ff",
+    "hat": {"type": "hood", "color": "#48662a"}, "weapon": "bow"}
+}

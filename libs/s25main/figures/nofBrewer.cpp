@@ -20,7 +20,7 @@ nofBrewer::nofBrewer(SerializedGameData& sgd, const unsigned obj_id) : nofWorkma
 void nofBrewer::DrawWorking(DrawPoint drawPt)
 {
     static constexpr helpers::EnumArray<DrawPoint, Nation> offsets = {
-      {{10, 17}, {10, 17}, {10, 17}, {10, 17}, {10, 17}}};
+      {{10, 17}, {10, 17}, {10, 17}, {10, 17}, {10, 17}, {13, 21}}};
 
     unsigned now_id = GAMECLIENT.Interpolate(128, current_ev);
 

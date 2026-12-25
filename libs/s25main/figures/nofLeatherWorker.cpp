@@ -22,7 +22,8 @@ nofLeatherWorker::nofLeatherWorker(SerializedGameData& sgd, const unsigned obj_i
 
 void nofLeatherWorker::DrawWorking(DrawPoint drawPt)
 {
-    constexpr helpers::EnumArray<DrawPoint, Nation> offsets = {{{11, -41}, {21, -20}, {21, -17}, {24, -13}, {22, -14}}};
+    constexpr helpers::EnumArray<DrawPoint, Nation> offsets = {
+      {{11, -41}, {21, -20}, {21, -17}, {24, -13}, {22, -14}, {24, -16}}};
 
     const unsigned now_id = GAMECLIENT.Interpolate(230, current_ev);
 

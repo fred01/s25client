@@ -33,7 +33,8 @@ void nofTempleServant::Serialize(SerializedGameData& sgd) const
 
 void nofTempleServant::DrawWorking(DrawPoint drawPt)
 {
-    constexpr helpers::EnumArray<DrawPoint, Nation> offsets = {{{26, -23}, {17, -40}, {4, 0}, {22, -25}, {20, -45}}};
+    constexpr helpers::EnumArray<DrawPoint, Nation> offsets = {
+      {{26, -23}, {17, -40}, {4, 0}, {22, -25}, {20, -45}, {24, 24}}};
 
     const unsigned now_id = GAMECLIENT.Interpolate(82, current_ev);
 
