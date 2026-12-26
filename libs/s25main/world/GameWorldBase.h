@@ -119,8 +119,8 @@ public:
     sortedMilitaryBlds LookForMilitaryBuildings(MapPoint pt, unsigned short radius) const;
     /// Creates a region with territories marked around a building with the given radius
     /// If previewRadius is set the building is treated as holding territory with that radius (e.g. a building site)
-    TerritoryRegion CreateTerritoryRegion(const noBaseBuilding& building, unsigned radius,
-                                          TerritoryChangeReason reason, unsigned previewRadius = 0) const;
+    TerritoryRegion CreateTerritoryRegion(const noBaseBuilding& building, unsigned radius, TerritoryChangeReason reason,
+                                          unsigned previewRadius = 0) const;
     /// Cleans the region (removes edges of terrain and applies the allied border push addon
     void CleanTerritoryRegion(TerritoryRegion& region, TerritoryChangeReason reason,
                               const noBaseBuilding& triggerBld) const;

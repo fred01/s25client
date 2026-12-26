@@ -336,16 +336,14 @@ void AIPlayerJH::PlanNewBuildings(const unsigned gf)
     // pick a random storehouse and try to build one of these buildings around it (checks if we actually want more of
     // the building type)
     std::array<BuildingType, 30> bldToTest = {
-      {BuildingType::HarborBuilding, BuildingType::Shipyard,       BuildingType::Sawmill,
-       BuildingType::Forester,       BuildingType::Farm,           BuildingType::Vineyard,
-       BuildingType::Fishery,        BuildingType::Woodcutter,     BuildingType::Quarry,
-       BuildingType::GoldMine,       BuildingType::IronMine,       BuildingType::CoalMine,
-       BuildingType::GraniteMine,    BuildingType::Hunter,         BuildingType::Charburner,
-       BuildingType::Ironsmelter,    BuildingType::Mint,           BuildingType::Armory,
-       BuildingType::Metalworks,     BuildingType::Brewery,        BuildingType::Mill,
-       BuildingType::PigFarm,        BuildingType::Slaughterhouse, BuildingType::Bakery,
-       BuildingType::DonkeyBreeder,  BuildingType::Skinner,        BuildingType::Tannery,
-       BuildingType::LeatherWorks,   BuildingType::Winery,         BuildingType::Temple}};
+      {BuildingType::HarborBuilding, BuildingType::Shipyard, BuildingType::Sawmill,        BuildingType::Forester,
+       BuildingType::Farm,           BuildingType::Vineyard, BuildingType::Fishery,        BuildingType::Woodcutter,
+       BuildingType::Quarry,         BuildingType::GoldMine, BuildingType::IronMine,       BuildingType::CoalMine,
+       BuildingType::GraniteMine,    BuildingType::Hunter,   BuildingType::Charburner,     BuildingType::Ironsmelter,
+       BuildingType::Mint,           BuildingType::Armory,   BuildingType::Metalworks,     BuildingType::Brewery,
+       BuildingType::Mill,           BuildingType::PigFarm,  BuildingType::Slaughterhouse, BuildingType::Bakery,
+       BuildingType::DonkeyBreeder,  BuildingType::Skinner,  BuildingType::Tannery,        BuildingType::LeatherWorks,
+       BuildingType::Winery,         BuildingType::Temple}};
     const unsigned numResGatherBlds = 15; /* The first n buildings in the above list, that gather resources */
 
     // LOG.write(("new buildorders %i whs and %i mil for player %i

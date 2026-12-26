@@ -83,10 +83,9 @@ static void playReplay(const boost::filesystem::path& replayPath, const bool isS
         BOOST_TEST_REQUIRE(mapInfo.mapData.DecompressToFile(mapfile.filePath));
         MapLoader loader(gameWorld);
         BOOST_TEST_REQUIRE(loader.Load(mapfile.filePath));
-        // TODO(replay): Since 8.3 invalid fish is removed when starting from map
-        BOOST_TEST_REQUIRE(replay.GetMajorVersion() == 8u);
-        BOOST_TEST_REQUIRE(replay.GetMinorVersion() < 3u);
-        MapLoader::SetupResources(gameWorld, false);
+        // Since 8.3 invalid fish is removed when starting from map
+        const bool fixFish = replay.GetMajorVersion() > 8u || replay.GetMinorVersion() >= 3u;
+        MapLoader::SetupResources(gameWorld, fixFish);
 
         for(auto& player : gameWorld.getPlayers())
             player.MakeStartPacts();

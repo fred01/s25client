@@ -20,10 +20,10 @@ helpers::MultiArray<FightAnimation, NUM_SOLDIER_RANKS, 2> makeConsecutiveFightAn
             FightAnimation& anim = result[rank][dir];
             for(auto& id : anim.attacking)
                 id = nextId++;
-            for(unsigned type = 0; type < 3; type++)
+            for(auto& defendAnim : anim.defending)
             {
-                for(unsigned frame = 0; frame < 8; frame++)
-                    anim.defending[type][frame] = nextId++;
+                for(auto& id : defendAnim)
+                    id = nextId++;
             }
         }
     }

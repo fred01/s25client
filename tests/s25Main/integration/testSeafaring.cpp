@@ -22,8 +22,8 @@
 #include "world/MapLoader.h"
 #include "nodeObjs/noShip.h"
 #include "nodeObjs/noShipBuildingSite.h"
-#include "gameData/MilitaryConsts.h"
 #include "gameTypes/GameTypesOutput.h"
+#include "gameData/MilitaryConsts.h"
 #include "rttr/test/testHelpers.hpp"
 #include <boost/test/unit_test.hpp>
 #include <iterator>

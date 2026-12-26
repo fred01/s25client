@@ -47,7 +47,7 @@ BuildingRanges::BuildingRanges(const GameWorldBase& world, const noBaseBuilding&
         const bool isPlanned = !milBld || milBld->IsNewBuilt();
         const unsigned attackRadius =
           isPlanned ? nobMilitary::GetMaxAttackDistance(nobMilitary::GetNumAttackersOfTroops(
-                        NUM_TROOPS[building.GetNation()][size], world.GetPlayer(building.GetPlayer()))) :
+            NUM_TROOPS[building.GetNation()][size], world.GetPlayer(building.GetPlayer()))) :
                       milBld->GetMaxAttackDistance();
         AddRange(pos, MILITARY_RADIUS[size], BuildingRangeKind::Territory);
         AddRange(pos, MAX_AGGRESSIVE_DEFENDER_DISTANCE, BuildingRangeKind::Defense);
@@ -67,9 +67,7 @@ BuildingRanges::BuildingRanges(const GameWorldBase& world, const noBaseBuilding&
                 CalcTerritoryChange(building, isSite ? HARBOR_RADIUS : 0);
                 break;
             case BuildingType::Catapult: AddRange(pos, CATAPULT_RANGE, BuildingRangeKind::Attack); break;
-            case BuildingType::LookoutTower:
-                AddRange(pos, VISUALRANGE_LOOKOUTTOWER, BuildingRangeKind::Work);
-                break;
+            case BuildingType::LookoutTower: AddRange(pos, VISUALRANGE_LOOKOUTTOWER, BuildingRangeKind::Work); break;
             case BuildingType::Woodcutter:
             case BuildingType::Forester:
             case BuildingType::Quarry:

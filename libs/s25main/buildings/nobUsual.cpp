@@ -529,12 +529,12 @@ helpers::OptionalEnum<GoodType> nobUsual::TakeWareForCarryOut()
     if(!ShouldCarryOutWares())
         return std::nullopt;
     // Take the ware we have the most of
-    const auto itMax = std::max_element(numWares.begin(), numWares.end());
-    if(*itMax == 0)
+    auto& maxNumWares = *std::max_element(numWares.begin(), numWares.end());
+    if(maxNumWares == 0)
         return std::nullopt;
-    const auto idx = static_cast<unsigned>(itMax - numWares.begin());
+    const auto idx = static_cast<unsigned>(&maxNumWares - &numWares.front());
     RTTR_Assert(idx < BLD_WORK_DESC[bldType_].waresNeeded.size());
-    --*itMax;
+    --maxNumWares;
     return BLD_WORK_DESC[bldType_].waresNeeded[idx];
 }
 

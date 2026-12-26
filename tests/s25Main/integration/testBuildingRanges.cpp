@@ -29,6 +29,7 @@ static std::ostream& operator<<(std::ostream& out, const std::optional<BuildingR
 }
 // LCOV_EXCL_STOP
 
+// Note: Comparing std::optional in BOOST_TEST does not compile on GCC 9, hence BOOST_CHECK_EQUAL is used
 BOOST_AUTO_TEST_SUITE(BuildingRangesSuite)
 
 namespace {
@@ -80,15 +81,15 @@ BOOST_FIXTURE_TEST_CASE(WorkRangeOfForester, BuildingRangesFixture)
     const noBaseBuilding* bld =
       BuildingFactory::CreateBuilding(world, BuildingType::Forester, bldPos, 0, Nation::Romans);
 
-    BOOST_TEST(GetKind(*bld, bldPos) == BuildingRangeKind::Work);
-    BOOST_TEST(GetKind(*bld, East(bldPos, 6)) == BuildingRangeKind::Work);
-    BOOST_TEST(GetKind(*bld, East(bldPos, 7)) == noRange);
+    BOOST_CHECK_EQUAL(GetKind(*bld, bldPos), BuildingRangeKind::Work);
+    BOOST_CHECK_EQUAL(GetKind(*bld, East(bldPos, 6)), BuildingRangeKind::Work);
+    BOOST_CHECK_EQUAL(GetKind(*bld, East(bldPos, 7)), noRange);
     BOOST_TEST(!BuildingRanges(world, *bld).HasTerritoryChange());
 
     // Radius is adjusted by the addon
     ggs.setSelection(AddonId::FORESTER_REACH_RADIUS, 1);
-    BOOST_TEST(GetKind(*bld, East(bldPos, 8)) == BuildingRangeKind::Work);
-    BOOST_TEST(GetKind(*bld, East(bldPos, 9)) == noRange);
+    BOOST_CHECK_EQUAL(GetKind(*bld, East(bldPos, 8)), BuildingRangeKind::Work);
+    BOOST_CHECK_EQUAL(GetKind(*bld, East(bldPos, 9)), noRange);
 }
 
 BOOST_FIXTURE_TEST_CASE(RangeOfCatapult, BuildingRangesFixture)
@@ -97,8 +98,8 @@ BOOST_FIXTURE_TEST_CASE(RangeOfCatapult, BuildingRangesFixture)
     const noBaseBuilding* bld =
       BuildingFactory::CreateBuilding(world, BuildingType::Catapult, bldPos, 0, Nation::Romans);
 
-    BOOST_TEST(GetKind(*bld, East(bldPos, CATAPULT_RANGE)) == BuildingRangeKind::Attack);
-    BOOST_TEST(GetKind(*bld, East(bldPos, CATAPULT_RANGE + 1)) == noRange);
+    BOOST_CHECK_EQUAL(GetKind(*bld, East(bldPos, CATAPULT_RANGE)), BuildingRangeKind::Attack);
+    BOOST_CHECK_EQUAL(GetKind(*bld, East(bldPos, CATAPULT_RANGE + 1)), noRange);
 }
 
 BOOST_FIXTURE_TEST_CASE(RangesOfMilitaryBuilding, BuildingRangesFixture)
@@ -112,22 +113,22 @@ BOOST_FIXTURE_TEST_CASE(RangesOfMilitaryBuilding, BuildingRangesFixture)
     BOOST_TEST(!ranges.IsTerritoryGain());
     BOOST_TEST(ranges.HasTerritoryChange());
     // Land only held by the barracks is lost
-    BOOST_TEST(ranges.GetKind(East(bldPos, radius - 1)) == BuildingRangeKind::TerritoryChange);
+    BOOST_CHECK_EQUAL(ranges.GetKind(East(bldPos, radius - 1)), BuildingRangeKind::TerritoryChange);
     // Land also held by the HQ is kept
-    BOOST_TEST(ranges.GetKind(hqPos) == BuildingRangeKind::Territory);
-    BOOST_TEST(ranges.GetKind(East(bldPos, radius + 3)) == BuildingRangeKind::Defense);
-    BOOST_TEST(ranges.GetKind(East(bldPos, MAX_AGGRESSIVE_DEFENDER_DISTANCE)) == BuildingRangeKind::Defense);
+    BOOST_CHECK_EQUAL(ranges.GetKind(hqPos), BuildingRangeKind::Territory);
+    BOOST_CHECK_EQUAL(ranges.GetKind(East(bldPos, radius + 3)), BuildingRangeKind::Defense);
+    BOOST_CHECK_EQUAL(ranges.GetKind(East(bldPos, MAX_AGGRESSIVE_DEFENDER_DISTANCE)), BuildingRangeKind::Defense);
     // With only 1 soldier nobody can attack
-    BOOST_TEST(ranges.GetKind(East(bldPos, MAX_AGGRESSIVE_DEFENDER_DISTANCE + 1)) == noRange);
+    BOOST_CHECK_EQUAL(ranges.GetKind(East(bldPos, MAX_AGGRESSIVE_DEFENDER_DISTANCE + 1)), noRange);
     BOOST_TEST(bld.GetMaxAttackDistance() == 0u);
 
     // A second soldier can attack
     world.AddFigure(bldPos, std::make_unique<nofPassiveSoldier>(bldPos, 0, &bld, &bld, 0)).WalkToGoal();
     BOOST_TEST_REQUIRE(bld.GetNumTroops() == 2u);
     BOOST_TEST(bld.GetMaxAttackDistance() == BASE_ATTACKING_DISTANCE);
-    BOOST_TEST(GetKind(bld, East(bldPos, MAX_AGGRESSIVE_DEFENDER_DISTANCE + 1)) == BuildingRangeKind::Attack);
-    BOOST_TEST(GetKind(bld, East(bldPos, BASE_ATTACKING_DISTANCE)) == BuildingRangeKind::Attack);
-    BOOST_TEST(GetKind(bld, East(bldPos, BASE_ATTACKING_DISTANCE + 1)) == noRange);
+    BOOST_CHECK_EQUAL(GetKind(bld, East(bldPos, MAX_AGGRESSIVE_DEFENDER_DISTANCE + 1)), BuildingRangeKind::Attack);
+    BOOST_CHECK_EQUAL(GetKind(bld, East(bldPos, BASE_ATTACKING_DISTANCE)), BuildingRangeKind::Attack);
+    BOOST_CHECK_EQUAL(GetKind(bld, East(bldPos, BASE_ATTACKING_DISTANCE + 1)), noRange);
 }
 
 BOOST_FIXTURE_TEST_CASE(AttackDistanceMatchesAvailableSoldiers, BuildingRangesFixture)
@@ -164,7 +165,7 @@ BOOST_FIXTURE_TEST_CASE(MilitaryBuildingWithoutOwnTerritory, BuildingRangesFixtu
     const BuildingRanges ranges(world, bld);
     BOOST_TEST(!ranges.IsTerritoryGain());
     BOOST_TEST(!ranges.HasTerritoryChange());
-    BOOST_TEST(ranges.GetKind(bldPos) == BuildingRangeKind::Territory);
+    BOOST_CHECK_EQUAL(ranges.GetKind(bldPos), BuildingRangeKind::Territory);
 }
 
 BOOST_FIXTURE_TEST_CASE(RangesOfMilitaryBuildingSite, BuildingRangesFixture)
@@ -179,13 +180,13 @@ BOOST_FIXTURE_TEST_CASE(RangesOfMilitaryBuildingSite, BuildingRangesFixture)
     BOOST_TEST(ranges.IsTerritoryGain());
     BOOST_TEST(ranges.HasTerritoryChange());
     // Gains land outside the HQ territory
-    BOOST_TEST(ranges.GetKind(East(bldPos, radius - 1)) == BuildingRangeKind::TerritoryChange);
+    BOOST_CHECK_EQUAL(ranges.GetKind(East(bldPos, radius - 1)), BuildingRangeKind::TerritoryChange);
     // Land of the HQ is not gained
-    BOOST_TEST(ranges.GetKind(hqPos) == BuildingRangeKind::Territory);
+    BOOST_CHECK_EQUAL(ranges.GetKind(hqPos), BuildingRangeKind::Territory);
     // Attack range for the full garrison: 3 soldiers of which 2 may attack
     const unsigned attackDistance = nobMilitary::GetMaxAttackDistance(2);
-    BOOST_TEST(ranges.GetKind(East(bldPos, attackDistance)) == BuildingRangeKind::Attack);
-    BOOST_TEST(ranges.GetKind(East(bldPos, attackDistance + 1)) == noRange);
+    BOOST_CHECK_EQUAL(ranges.GetKind(East(bldPos, attackDistance)), BuildingRangeKind::Attack);
+    BOOST_CHECK_EQUAL(ranges.GetKind(East(bldPos, attackDistance + 1)), noRange);
 }
 
 BOOST_FIXTURE_TEST_CASE(WorkRangeOfBuildingSite, BuildingRangesFixture)
@@ -197,8 +198,8 @@ BOOST_FIXTURE_TEST_CASE(WorkRangeOfBuildingSite, BuildingRangesFixture)
 
     const BuildingRanges ranges(world, *site);
     BOOST_TEST(!ranges.HasTerritoryChange());
-    BOOST_TEST(ranges.GetKind(East(bldPos, 6)) == BuildingRangeKind::Work);
-    BOOST_TEST(ranges.GetKind(East(bldPos, 7)) == noRange);
+    BOOST_CHECK_EQUAL(ranges.GetKind(East(bldPos, 6)), BuildingRangeKind::Work);
+    BOOST_CHECK_EQUAL(ranges.GetKind(East(bldPos, 7)), noRange);
 }
 
 BOOST_AUTO_TEST_SUITE_END()
