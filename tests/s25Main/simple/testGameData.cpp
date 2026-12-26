@@ -58,6 +58,8 @@ BOOST_AUTO_TEST_CASE(NationSpecificJobBobs)
     // Each new nation has its own block after the previous one
     BOOST_TEST(JOB_SPRITE_CONSTS[Job::Scout].getBobId(Nation::Babylonians)
                < JOB_SPRITE_CONSTS[Job::Private].getBobId(Nation::Slavs));
+    BOOST_TEST(JOB_SPRITE_CONSTS[Job::Scout].getBobId(Nation::Slavs)
+               < JOB_SPRITE_CONSTS[Job::Private].getBobId(Nation::Mayans));
 }
 
 // Missing initializers of tables indexed by nation are silently zero, so check them when adding a nation

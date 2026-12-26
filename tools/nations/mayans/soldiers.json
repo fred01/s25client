@@ -1,0 +1,14 @@
+{
+  "private": {"coat": "#c47c4c", "skirt": "#f0e6cc", "belt": "#1040ff", "loincloth": "#1040ff", "sleeve": "#c47c4c", "skin": "#c47c4c", "hair": "#241810", "trousers": "#c47c4c", "boots": "#a86838",
+    "hat": {"type": "band", "color": "#1040ff", "feathers": ["#f0e6cc"], "size": 3.4}, "weapon": "axe", "shield": {"type": "round", "color": "#1040ff", "rim": "#8a5a2c", "boss": "#e8d8a8"}},
+  "privatefirstclass": {"coat": "#f0e6cc", "skirt": "#f0e6cc", "belt": "#c83020", "loincloth": "#1040ff", "sleeve": "#c47c4c", "skin": "#c47c4c", "hair": "#241810", "trousers": "#c47c4c", "boots": "#a86838",
+    "hat": {"type": "band", "color": "#c83020", "feathers": ["#28a060", "#e8d8a8"], "size": 4.2}, "weapon": "spear", "shield": {"type": "round", "color": "#1040ff", "rim": "#f0e6cc", "boss": "#c83020"}},
+  "sergeant": {"coat": "#e8d0a0", "chest": "#c83020", "skirt": "#28a060", "belt": "#c83020", "loincloth": "#1040ff", "sleeve": "#c47c4c", "forearm": "#e8b030", "skin": "#c47c4c", "hair": "#241810", "trousers": "#c47c4c", "boots": "#e8d0a0",
+    "hat": {"type": "band", "color": "#e8b030", "feathers": ["#1040ff", "#e8b030"], "size": 4.8}, "weapon": "macuahuitl", "shield": {"type": "round", "color": "#1040ff", "rim": "#28a060", "boss": "#e8b030"}},
+  "officer": {"coat": "#e0a040", "chest": "#e8d8a8", "skirt": "#e0a040", "belt": "#28a060", "loincloth": "#1040ff", "sleeve": "#e0a040", "forearm": "#e0a040", "shoulders": "#f0c060", "skin": "#c47c4c", "trousers": "#e0a040", "boots": "#6a3c1c", "cloak": "#1040ff",
+    "hat": {"type": "animal", "color": "#e0a040", "rim": "#f4e4c0", "feathers": ["#28a060"], "size": 4.8}, "weapon": "macuahuitl"},
+  "general": {"leap": true, "coat": "#c83020", "chest": "#ffd860", "skirt": "#28a060", "belt": "#ffd860", "loincloth": "#1040ff", "sleeve": "#c47c4c", "forearm": "#ffd860", "shoulders": "#28c0a0", "skin": "#c47c4c", "trousers": "#c47c4c", "boots": "#ffd860", "cloak": "#1040ff",
+    "hat": {"type": "helmet", "color": "#ffd860", "rim": "#c83020", "feathers": ["#28c070", "#1040ff", "#c83020"], "size": 6.8}, "weapon": "macuahuitl"},
+  "scout": {"coat": "#c47c4c", "skirt": "#5c7a34", "belt": "#6a3a20", "loincloth": "#1040ff", "sleeve": "#c47c4c", "skin": "#c47c4c", "hair": "#241810", "trousers": "#c47c4c", "boots": "#a86838", "cloak": "#1040ff",
+    "hat": {"type": "band", "color": "#48662a", "feathers": ["#48a040"], "size": 3.6}, "weapon": "bow"}
+}

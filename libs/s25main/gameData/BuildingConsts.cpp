@@ -384,6 +384,13 @@ const helpers::MultiEnumArray<SmokeConst, Nation, BuildingType> BUILDING_SMOKE_C
     slavs[BuildingType::Charburner] = SmokeConst(2, {-47, -18});
     slavs[BuildingType::Bakery] = SmokeConst(4, {-1, -47});
     slavs[BuildingType::Mint] = SmokeConst(4, {8, -54});
+    auto& mayans = result[Nation::Mayans];
+    mayans[BuildingType::Brewery] = SmokeConst(1, {-22, -47});
+    mayans[BuildingType::Armory] = SmokeConst(2, {-34, -34});
+    mayans[BuildingType::Ironsmelter] = SmokeConst(1, {-28, -27});
+    mayans[BuildingType::Charburner] = SmokeConst(2, {-37, -10});
+    mayans[BuildingType::Bakery] = SmokeConst(4, {-36, -25});
+    mayans[BuildingType::Mint] = SmokeConst(4, {14, -55});
     return result;
 }();
 
@@ -419,5 +426,10 @@ const helpers::MultiEnumArray<DrawPoint, Nation, BuildingType> BUILDING_ARMOR_SI
     slavs[BuildingType::Guardhouse] = DrawPoint(17, -18);
     slavs[BuildingType::Watchtower] = DrawPoint(9, -22);
     slavs[BuildingType::Fortress] = DrawPoint(14, -16);
+    auto& mayans = result[Nation::Mayans];
+    mayans[BuildingType::Barracks] = DrawPoint(8, -10);
+    mayans[BuildingType::Guardhouse] = DrawPoint(10, -11);
+    mayans[BuildingType::Watchtower] = DrawPoint(9, -12);
+    mayans[BuildingType::Fortress] = DrawPoint(12, -10);
     return result;
 }();

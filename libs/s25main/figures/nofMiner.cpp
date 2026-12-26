@@ -28,7 +28,8 @@ void nofMiner::DrawWorking(DrawPoint drawPt)
         {{{9, 4}, {9, 4}, {9, 4}, {9, 4}}},     // romans
         {{{10, 3}, {10, 3}, {10, 3}, {10, 3}}}, // vikings
         {{{8, 3}, {8, 3}, {8, 3}, {8, 3}}},     // babylonians
-        {{{15, 8}, {11, 5}, {10, 4}, {12, 6}}}  // slavs
+        {{{15, 8}, {11, 5}, {10, 4}, {12, 6}}}, // slavs
+        {{{10, 4}, {9, 4}, {10, 4}, {9, 3}}}    // mayans
       }};
     const unsigned mineIdx = rttr::enum_cast(workplace->GetBuildingType()) - rttr::enum_cast(BuildingType::GraniteMine);
     RTTR_Assert(mineIdx < offsets.size());

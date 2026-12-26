@@ -77,7 +77,14 @@ def fix(sheet, instruction):
 def variant(job):
     sheet, v = job
     src = out_dir / f"{sheet}.png"
-    return run(VARIANTS[v], [src], out_dir / f"{sheet}_{v}.png") if src.exists() else f"{sheet}: base missing"
+    prompt = VARIANTS[v]
+    if v == "window":
+        # Small windows are easily missed, so name the buildings whose worker is visible in an opening
+        work = json.loads((Path(__file__).parent / "work_animations.json").read_text())
+        cells = [f"{name} ({('top', 'bottom')[n // 4]} row, number {n % 4 + 1})" for n, name in enumerate(cfg["sheets"][sheet]) if name in work]
+        if cells:
+            prompt += " Exactly these buildings have such an opening, even if it is only a small window: " + ", ".join(cells) + "."
+    return run(prompt, [src], out_dir / f"{sheet}_{v}.png") if src.exists() else f"{sheet}: base missing"
 
 
 if sys.argv[3:4] == ["--fix"]:  # --fix <sheet> "<what to change>"

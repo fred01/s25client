@@ -32,7 +32,18 @@ helpers::MultiArray<FightAnimation, NUM_SOLDIER_RANKS, 2> makeConsecutiveFightAn
 
 /// First image of the slavic soldiers in rom_bobs
 constexpr uint16_t FIRST_SLAVIC_FIGHT_IMG = 2140;
-constexpr uint16_t FIRST_SLAVIC_HIT_IMG = FIRST_SLAVIC_FIGHT_IMG + NUM_SOLDIER_RANKS * NUM_FIGHT_IMGS_PER_RANK;
+/// First image of the mayan soldiers in rom_bobs
+constexpr uint16_t FIRST_MAYAN_FIGHT_IMG = 2470;
+
+/// Images of the hit soldiers follow the fight images: 2 (looking left and right) per rank
+constexpr std::array<uint16_t, NUM_SOLDIER_RANKS> makeConsecutiveHitImages(const uint16_t firstFightImg)
+{
+    const uint16_t firstHitImg = firstFightImg + NUM_SOLDIER_RANKS * NUM_FIGHT_IMGS_PER_RANK;
+    std::array<uint16_t, NUM_SOLDIER_RANKS> result{};
+    for(unsigned rank = 0; rank < NUM_SOLDIER_RANKS; rank++)
+        result[rank] = firstHitImg + rank * 2;
+    return result;
+}
 } // namespace
 
 const helpers::EnumArray<helpers::MultiArray<FightAnimation, NUM_SOLDIER_RANKS, 2>, Nation> FIGHT_ANIMATIONS = []() {
@@ -268,6 +279,7 @@ const helpers::EnumArray<helpers::MultiArray<FightAnimation, NUM_SOLDIER_RANKS, 
                                        {2114, 2115, 2116, 2117, 2118, 2119, 2120, 2121},
                                        {2122, 2123, 2124, 2125, 2126, 2127, 2128, 2129}}}}}};
     result[Nation::Slavs] = makeConsecutiveFightAnimations(FIRST_SLAVIC_FIGHT_IMG);
+    result[Nation::Mayans] = makeConsecutiveFightAnimations(FIRST_MAYAN_FIGHT_IMG);
     return result;
 }();
 
@@ -277,5 +289,5 @@ const helpers::EnumArray<std::array<uint16_t, NUM_SOLDIER_RANKS>, Nation> HIT_SO
    {895, 897, 899, 901, 899},
    {1372, 1374, 1376, 1378, 1380},
    {2130, 2132, 2134, 2136, 2138},
-   {FIRST_SLAVIC_HIT_IMG, FIRST_SLAVIC_HIT_IMG + 2, FIRST_SLAVIC_HIT_IMG + 4, FIRST_SLAVIC_HIT_IMG + 6,
-    FIRST_SLAVIC_HIT_IMG + 8}}};
+   makeConsecutiveHitImages(FIRST_SLAVIC_FIGHT_IMG),
+   makeConsecutiveHitImages(FIRST_MAYAN_FIGHT_IMG)}};

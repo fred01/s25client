@@ -36,15 +36,15 @@ constexpr unsigned MEET_FOR_FIGHT_DISTANCE = 5;
 
 /// Besatzung in den einzelnen Militärgebäuden und nach Nation
 constexpr helpers::EnumArray<std::array<int, NUM_MILITARY_BLDS>, Nation> NUM_TROOPS = {
-  {{2, 3, 6, 9}, {2, 3, 6, 9}, {2, 3, 6, 9}, {2, 3, 6, 9}, {2, 3, 6, 9}, {2, 3, 6, 9}}};
+  {{2, 3, 6, 9}, {2, 3, 6, 9}, {2, 3, 6, 9}, {2, 3, 6, 9}, {2, 3, 6, 9}, {2, 3, 6, 9}, {2, 3, 6, 9}}};
 
 /// Gold in den einzelnen Militärgebäuden und nach Nation
 constexpr helpers::EnumArray<std::array<int, NUM_MILITARY_BLDS>, Nation> NUM_GOLDS = {
-  {{1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}}};
+  {{1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}}};
 
 /// Number of armor slots for each military building
 constexpr helpers::EnumArray<std::array<int, NUM_MILITARY_BLDS>, Nation> NUM_ARMOR = {
-  {{1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}}};
+  {{1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}}};
 
 /// Radien der Militärgebäude
 inline constexpr std::array MILITARY_RADIUS{8u, 9u, 10u, 11u};
@@ -59,11 +59,12 @@ constexpr helpers::EnumArray<std::array<DrawPoint, NUM_MILITARY_BLDS>, Nation> T
    {{{-24, -36}, {9, -62}, {-2, -80}, {23, -75}}},
    {{{-5, -50}, {-5, -51}, {-9, -74}, {-12, -58}}},
    {{{-22, -37}, {-2, -51}, {20, -70}, {-46, -64}}},
-   {{{-30, -33}, {5, -65}, {-1, -84}, {21, -67}}}}};
+   {{{-30, -33}, {5, -65}, {-1, -84}, {21, -67}}},
+   {{{-34, -30}, {-1, -60}, {-5, -81}, {7, -55}}}}};
 
 /// Offset of the troop flag per nation from the HQs origin
 constexpr helpers::EnumArray<DrawPoint, Nation> TROOPS_FLAG_HQ_OFFSET = {
-  {{-12, -102}, {-19, -94}, {-18, -112}, {20, -54}, {-33, -81}, {-31, -88}}};
+  {{-12, -102}, {-19, -94}, {-18, -112}, {20, -54}, {-33, -81}, {-31, -88}, {-26, -74}}};
 
 /// Offset of the border indicator flag per nation from the buildings origin
 constexpr helpers::EnumArray<std::array<DrawPoint, NUM_MILITARY_BLDS>, Nation> BORDER_FLAG_OFFSET = {
@@ -72,7 +73,8 @@ constexpr helpers::EnumArray<std::array<DrawPoint, NUM_MILITARY_BLDS>, Nation> B
    {{{28, -19}, {29, -18}, {-27, -12}, {-49, -62}}},
    {{{24, -19}, {24, -19}, {17, -52}, {-37, -32}}},
    {{{8, -26}, {13, -36}, {-1, -59}, {-10, -61}}},
-   {{{23, -9}, {24, -14}, {21, -37}, {-55, -52}}}}};
+   {{{23, -9}, {24, -14}, {21, -37}, {-55, -52}}},
+   {{{24, -9}, {17, -14}, {12, -36}, {-65, -43}}}}};
 
 /// maximale Hitpoints der Soldaten von jedem Volk
 constexpr std::array HITPOINTS = {3, 4, 5, 6, 7};

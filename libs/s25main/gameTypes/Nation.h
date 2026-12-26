@@ -14,11 +14,12 @@ enum class Nation : uint8_t
     Romans,
     Vikings,
     Babylonians,
-    Slavs
+    Slavs,
+    Mayans
 };
 constexpr auto maxEnumValue(Nation)
 {
-    return Nation::Slavs;
+    return Nation::Mayans;
 }
 
 /// Number of native nations

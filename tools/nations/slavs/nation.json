@@ -96,5 +96,13 @@
   "purple": [
     "Vineyard",
     "Winery"
-  ]
+  ],
+  "portraits": {
+    "first_image": 21,
+    "leaders": {
+      "Oleg": "Prince Oleg, a stern grey-bearded Slavic prince of the 10th century with a pointed steel helmet with nose guard and gold rim, mail coif and a red cloak",
+      "Olga": "Princess Olga, a proud Slavic ruler with a white head scarf under a golden princely headband with temple rings, green dress with golden embroidered collar",
+      "Svyatoslav": "Prince Svyatoslav, a warrior with shaved head with one long lock of hair, long drooping moustache, no beard, one gold earring, white shirt and dark red cloak"
+    }
+  }
 }

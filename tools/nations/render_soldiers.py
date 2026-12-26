@@ -154,6 +154,22 @@ class Figure:
             prim("ball", h, (-0.5, 0, 2.7), (2.9, 2.95, 3.2), hat["color"])
             prim("cone", h, (-2.0, 0, 5.2), (1.6, 1.5, 2.0), hat["color"], rot=(0, -50, 0))
             prim("cone", t, (-0.1, 0, 7.4), (3.0, 3.7, 1.4), hat["color"], top=0.7)
+        elif hat["type"] == "band":  # head band, the head stays visible
+            prim("cyl", h, (0, 0, 3.7), (2.85, 2.8, 0.75), hat["color"])
+        elif hat["type"] == "animal":  # head of an animal worn as helmet: muzzle, ears
+            prim("ball", h, (-0.2, 0, 4.0), (3.0, 3.0, 2.6), hat["color"])
+            prim("ball", h, (2.4, 0, 4.6), (1.7, 1.6, 1.1), hat["rim"])
+            for s in (-1, 1):
+                prim("cone", h, (-0.4, s * 1.9, 6.6), (0.9, 0.9, 1.2), hat["color"], top=0.2)
+        if "feathers" in hat:  # fan of feathers across the head: colors from the outside to the inside
+            fan = empty("fan", h, (-1.0, 0, 4.2))
+            fan.rotation_euler = (0, math.radians(-18), 0)
+            size = hat.get("size", 5.0)
+            for a in range(-60, 61, 20):
+                for n, col in enumerate(hat["feathers"]):
+                    length = size * (1 - n / len(hat["feathers"]))
+                    y, z = math.sin(math.radians(a)), math.cos(math.radians(a))
+                    prim("ball", fan, (n * 0.25, y * length * 0.6, z * length * 0.6), (0.5 + n * 0.1, 1.15, length * 0.62), col, rot=(-a, 0, 0))
         self.arms, self.legs = {}, {}
         for side, s in (("R", -1), ("L", 1)):
             sh = empty("sh" + side, t, (0, s * 3.4, 6.7))
@@ -166,6 +182,8 @@ class Figure:
             self.arms[side] = (sh, el, hand)
             hip = empty("hip" + side, self.pelvis, (0, s * 1.5, 0))
             kn = empty("kn" + side, hip, (0, 0, -self.LEG))
+            if "loincloth" in c and side == "R":
+                prim("box", self.pelvis, (2.6, 0, -2.6), (0.35, 1.3, 2.0), c["loincloth"])
             prim("cyl", hip, (0, 0, -self.LEG / 2), (1.45, 1.4, self.LEG / 2 + 0.4), c["trousers"])
             prim("cyl", kn, (0, 0, -self.LEG / 2 + 0.1), (1.3, 1.3, self.LEG / 2), c["boots"])
             prim("ball", kn, (0.8, 0, -self.LEG + 0.7), (1.9, 1.15, 0.8), c["boots"])
@@ -189,6 +207,10 @@ class Figure:
             prim("box", hd, (5.8, 0, 0), (4.6, 0.32, 0.55), steel)
             prim("box", hd, (1.3, 0, 0), (0.35, 0.5, 1.5), "#d8a830")
             prim("ball", hd, (-1.2, 0, 0), (0.6, 0.6, 0.6), "#d8a830")
+        elif w == "macuahuitl":  # wooden sword with blades of obsidian
+            prim("box", hd, (4.9, 0, 0), (3.9, 0.35, 0.95), wood)
+            for s in (-1, 1):
+                prim("box", hd, (5.4, 0, s * 1.15), (3.2, 0.3, 0.4), "#e8f0f0")
         elif w == "axe":
             prim("cyl", hd, (2.6, 0, 0), (0.45, 0.45, 4.4), wood, rot=rx)
             prim("box", hd, (6.0, 0, -1.4), (1.1, 0.35, 1.5), steel)

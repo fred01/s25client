@@ -27,6 +27,26 @@ REF = json.loads((Path(__file__).parent / "reference_sizes.json").read_text())
 NATIVE_SCALE = 0.31  # sheet pixels to game pixels if nothing else is known
 
 
+def pixel_stone(rows, colors):
+    """Boundary stone drawn pixel by pixel in nation.json: 1-4 are the shades of the player color (light to dark), dot is
+    transparent. A stone is only about 15 pixels high, too small for details of a scaled image"""
+    idx = np.full((len(rows) + 1, len(rows[0])), TRANSPARENT, "uint8")
+    for y, row in enumerate(rows, 1):
+        for x, c in enumerate(row):
+            if c in "1234":
+                idx[y, x] = TEAM[int(c) - 1]
+            elif c != ".":
+                rgb = [[[int(colors[c][i:i + 2], 16) for i in (1, 3, 5)]]]
+                idx[y, x] = quantize(np.array(rgb, float), np.ones((1, 1), bool))[0, 0]
+    mask = idx != TRANSPARENT
+    # Snow lies one pixel high on everything which is open to the top
+    winter = idx.copy()
+    snow = quantize(np.array([[[245, 248, 255.0]]]), np.ones((1, 1), bool))[0, 0]
+    for x in np.where(mask.any(0))[0]:
+        winter[np.argmax(mask[:, x]) - 1, x] = snow
+    return idx, winter, shadow(mask, mask), (len(rows[0]) // 2, len(rows) - 1)
+
+
 def key(im):
     """Magenta to alpha. Partly covered pixels do not contribute to the color"""
     a = im.astype(float)
@@ -120,6 +140,9 @@ for sheet in cfg["sheets"]:
         ys, xs = np.where(alpha > 0)
         bw, bh = np.ptp(xs) + 1, np.ptp(ys) + 1
         ov = cfg.get("placement", {}).get(name, {})
+        if name == "BoundaryStone" and "boundary_stone" in cfg:
+            boundary = pixel_stone(**cfg["boundary_stone"])
+            continue
         if name == "BoundaryStone":
             idx, mask = sprite(im[""], 15 / bh)
             widx, _ = sprite(im["_winter"], 15 / bh)
@@ -156,6 +179,7 @@ for sheet in cfg["sheets"]:
         if anim:
             o = door_s if name.endswith("Mine") else shrink(np.dstack([opening * 1.0] * 3), opening.astype(float), (sw, sh))[1] > 0.45
             oy, ox = np.where(o)
+            assert len(ox), f"No opening marked for {name}, check the window variant of {sheet}"
             x0, x1, y0, y1 = ox.min() - nx, ox.max() + 1 - nx, oy.min() - ny, oy.max() + 1 - ny
             px = round((x0 + x1) / 2 - (anim[0] + anim[2]) / 2)
             py = round((y0 + y1) / 2 - (anim[1] + anim[3]) / 2) if anim[3] - anim[1] < 16 else round(y1 - 1 - anim[3])
@@ -178,13 +202,20 @@ for sheet in cfg["sheets"]:
         print(f"{name:15} scale {scale:.3f} door {d:3} x {xx.min() - nx}..{xx.max() - nx} y {yy.min() - ny}..{yy.max() - ny}")
 
 
+def parse_color(color):
+    return tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
+
+
 # ---- Flags: a waving banner with player color -------------------------------------------------------------------
+FLAGS = {"poles": ["#965c2c", "#d6cec4", "#607850"], "emblem": "sun"} | cfg.get("flags", {})
+
+
 def flag(kind, step):
     s = 6
     im = Image.new("RGBA", (24 * s, 40 * s))
     dr = ImageDraw.Draw(im)
     ph = 2 * np.pi * step / 8
-    pole = [(150, 92, 44), (214, 206, 196), (96, 120, 80)][kind]
+    pole = parse_color(FLAGS["poles"][kind])
     dr.rectangle((3 * s, 3 * s, 4.6 * s, 34 * s), fill=pole + (255,))
     dr.ellipse((2.4 * s, 1 * s, 5.2 * s, 4 * s), fill=(240, 190, 50, 255))
     length, height = [(11, 8), (12, 11), (9, 7)][kind]
@@ -201,7 +232,10 @@ def flag(kind, step):
             if f > 0.6:  # swallow tail
                 g = (f - 0.6) / 0.4 * 0.42
                 dr.line((px, y0 + hh * s * (0.5 - g), px, y0 + hh * s * (0.5 + g)), fill=(0, 0, 0, 0))
-            elif 0.18 < f < 0.48:  # golden sun
+            elif FLAGS["emblem"] == "step" and 0.14 < f < 0.54:  # golden step pyramid
+                g = 0.3 - 0.2 * (int(abs(f - 0.34) / 0.07) / 2)
+                dr.line((px, y0 + hh * s * (0.72 - 1.5 * g), px, y0 + hh * s * 0.72), fill=(250, 200, 60, 255))
+            elif FLAGS["emblem"] == "sun" and 0.18 < f < 0.48:  # golden sun
                 g = np.sqrt(max(0, 1 - ((f - 0.33) / 0.15) ** 2)) * 0.2
                 dr.line((px, y0 + hh * s * (0.5 - g), px, y0 + hh * s * (0.5 + g)), fill=(250, 200, 60, 255))
     a = np.array(im).astype(float)
@@ -214,8 +248,12 @@ def flag(kind, step):
 
 
 # ---- Mill: rotating sails in the plane of the left wall ----------------------------------------------------------
+SAILS = {"cloth": "#e2d6b8", "frame": "#86582c"} | cfg.get("sails", {})
+
+
 def sails(step):
     s, size = 6, 76
+    cloth, frame = parse_color(SAILS["cloth"]) + (255,), parse_color(SAILS["frame"]) + (255,)
     im = Image.new("RGBA", (size * s, size * s))
     dr = ImageDraw.Draw(im)
     u, v = np.array([0.86, 0.42]), np.array([0.0, -1.0])  # wall directions on the screen
@@ -225,10 +263,10 @@ def sails(step):
         t = np.pi / 2 * q + np.pi / 2 * step / 8
         ax, bx = np.array([np.cos(t), np.sin(t)]), np.array([-np.sin(t), np.cos(t)])
         pt = lambda l, w: P(*(ax * l + bx * w))
-        dr.polygon([pt(8, 0.4), pt(30, 0.4), pt(30, 7), pt(8, 7)], fill=(226, 214, 184, 255))
+        dr.polygon([pt(8, 0.4), pt(30, 0.4), pt(30, 7), pt(8, 7)], fill=cloth)
         for l in (8, 13.5, 19, 24.5, 30):
-            dr.line([pt(l, 0), pt(l, 7)], fill=(134, 88, 44, 255), width=int(1.1 * s))
-        dr.line([pt(8, 7), pt(30, 7)], fill=(134, 88, 44, 255), width=int(1.0 * s))
+            dr.line([pt(l, 0), pt(l, 7)], fill=frame, width=int(1.1 * s))
+        dr.line([pt(8, 7), pt(30, 7)], fill=frame, width=int(1.0 * s))
         dr.line([pt(0, 0), pt(31, 0)], fill=(104, 62, 28, 255), width=int(1.7 * s))
     dr.ellipse([*(c * s - 2.2 * s), *(c * s + 2.2 * s)], fill=(80, 46, 22, 255))
     a = np.array(im).astype(float)

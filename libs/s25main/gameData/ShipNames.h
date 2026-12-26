@@ -100,6 +100,14 @@ constexpr helpers::EnumArray<std::array<const char*, 55>, Nation> ship_names = {
     "Miroslava", "Rogneda",   "Olga",        "Radmila",  "Slavyana",    "Berezka",  "Varvara",   "Marya",
     "Morevna",   "Chayka",    "Lastochka",   "Utitsa",   "Gorlitsa",    "Sokol",    "Krechet",   "Volna",
     "Zvezda",    "Iskra",     "Ryabina",     "Kalina",   "Ivolga",      "Onega",    "Neva",      "Desna",
-    "Oka",       "Dvina",     "Pechora",     "Ilmen",    "Kitezh",      "Buyan",    "Zorka"}}};
+    "Oka",       "Dvina",     "Pechora",     "Ilmen",    "Kitezh",      "Buyan",    "Zorka"},
+   /* Mayans */
+   {"Itzamna",   "Ixchel",     "Kukulkan",    "Chaac",       "Kinich",  "Pakal",       "Quetzal",  "Tikal",
+    "Palenque",  "Copan",      "Uxmal",       "Calakmul",    "Chichen", "Yaxchilan",   "Bonampak", "Tulum",
+    "Coba",      "Mayapan",    "Izamal",      "Quirigua",    "Caracol", "Seibal",      "Naranjo",  "Dzibilchaltun",
+    "Kabah",     "Labna",      "Sayil",       "Edzna",       "Becan",   "Xunantunich", "Lamanai",  "Altun-Ha",
+    "Cancuen",   "Ceibal",     "Kaminaljuyu", "Uaxactun",    "Nakbe",   "Yaxha",       "Holmul",   "Piedras-Negras",
+    "Tonina",    "Comalcalco", "Zac-Kuk",     "Yohl-Ik'nal", "Balam",   "Ek-Chuah",    "Yum-Kaax", "Hunahpu",
+    "Xbalanque", "Ixmucane",   "Usumacinta",  "Grijalva",    "Hondo",   "Belize",      "Peten"}}};
 
 //{"FloSoftius", "Demophobius", "Olivianus", "Spikeonius", "Nastius"};

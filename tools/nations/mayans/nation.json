@@ -1,0 +1,183 @@
+{
+  "name": "Mayans",
+  "nation_index": 6,
+  "first_fight_id": 2470,
+  "first_overlay_id": 3300,
+  "flags": {
+    "poles": [
+      "#96643c",
+      "#e6dcc8",
+      "#5a8c50"
+    ],
+    "emblem": "step"
+  },
+  "sails": {
+    "cloth": "#e8d8a8",
+    "frame": "#8a5a2c"
+  },
+  "style": "classic MAYAN nation: walls of pale cream limestone blocks and lime stucco on low stepped stone platforms, sloped (talud) bases, bands of carved glyph reliefs, strong accents of dark red painted stucco and small turquoise-green ornaments, steep roofs of thick straw-golden palm thatch on the simple houses, flat stone roofs with ornamented roof combs on the important buildings, a few jungle plants. It must look clearly different from Romans, Babylonians and Vikings: no tiles, no columns, no mud brick, no logs",
+  "sheets": {
+    "s1": {
+      "Headquarters": "headquarters: grand palace-temple on a stepped limestone pyramid base with several terraces, red painted upper temple with a high carved roof comb, stairs beside the entrance",
+      "Barracks": "barracks: tiny low limestone hut with palm thatch roof behind a short palisade of stakes, with a bare thin vertical flag pole, no flag on it",
+      "Guardhouse": "guardhouse: small two-storey limestone blockhouse with red band and thatched top, and a bare thin flag pole, no flag",
+      "Watchtower": "watchtower: tall square slender limestone tower with sloped base, open lookout storey and small thatched roof, bare thin flag pole on top, no flag",
+      "Fortress": "fortress: large limestone fortress with sloped walls, four stout stepped corner towers with roof combs, gate, bare flag pole, no flag",
+      "LookoutTower": "lookout tower: very slim tall open scaffold tower of bound wooden poles with ladder and a small thatched platform",
+      "Storehouse": "storehouse: big two-storey limestone granary with a wide thatched roof and stepped corbel-arch niches",
+      "HarborBuilding": "harbour house: large limestone warehouse with wooden crane and one tall square limestone lighthouse tower with an open empty fire basket on top, no flame"
+    },
+    "s2": {
+      "Woodcutter": "woodcutter's hut: small stucco hut with thatched roof, chopping block with stone axe, firewood pile",
+      "Fishery": "fisherman's hut: small stucco hut with thatched roof, drying nets and fish on a rack",
+      "Quarry": "stonemason's hut: small stucco hut with thatched roof and a pile of cut limestone blocks",
+      "Forester": "forester's hut: small stucco hut with thatched roof and little tree saplings beside it",
+      "Hunter": "hunter's hut: small stucco hut with thatched roof, deer antlers over the gable and a stretched jaguar hide",
+      "Well": "well: small round limestone well (chultun) with a little thatched roof on two posts and a plain wooden windlass, NO bucket and NO rope, the shaft visible above the front rim is flat pitch black and empty, tiny. No door",
+      "Sawmill": "sawmill: medium stucco building with thatched roof, logs and planks stacked in front of the left facade; right of the entrance door the right-hand facade has one black rectangular workshop opening at ground level, 1.4 times as wide and 1.1 times as high as the door, flat pitch black and completely empty",
+      "Slaughterhouse": "slaughterhouse: medium stucco house with thatched roof, hams hanging on the left facade; right of the door on the right-hand facade there is one small black work window, as wide as the door and 0.6 times as high, flat pitch black and completely empty, with a thin stone frame"
+    },
+    "s3": {
+      "Brewery": "brewery (cocoa and maize beer): medium stucco house with thatched roof, big round clay jars, small stone chimney, no smoke; empty ground in front of the right-hand facade",
+      "Armory": "armoury smithy: medium limestone smithy with stone chimney without smoke, round shields and an obsidian-edged wooden sword on the wall; the left-hand facade has one wide stepped corbel-arch forge opening at ground level, 1.8 times as wide and 1.2 times as high as the door, flat pitch black and completely empty, no anvil",
+      "Metalworks": "metalworks: medium stucco workshop with thatched roof and tools; right of the entrance door the right-hand facade has one black rectangular workshop opening at ground level, 1.3 times as wide and 1.2 times as high as the door, flat pitch black and completely empty",
+      "Ironsmelter": "iron smelter: medium stucco house with a big clay domed furnace with chimney at its left, no smoke; the furnace mouth is a tall black arch at ground level, 1.4 times as wide and 1.3 times as high as the door, flat pitch black and completely empty",
+      "Mill": "windmill body: tall square tapering limestone tower with thatched cap roof and red band, WITHOUT any sails or blades (sails are added separately)",
+      "Bakery": "bakery: medium stucco house with thatched roof and at its left a big white domed clay oven with short chimney, no smoke, a small dark hatch on the right side of the oven; the ground between oven and door is empty",
+      "Mint": "mint: medium richly ornamented limestone house with flat roof, roof comb and chimney, no smoke, a chest with gold; on the upper floor of the right-hand facade one black window, 1.4 times as wide as the door and 0.8 times as high, flat pitch black and completely empty",
+      "Catapult": "catapult platform: low round limestone platform with sloped walls and a carved red band, with a completely flat empty stone top, no catapult on it"
+    },
+    "s4": {
+      "GraniteMine": "granite mine: small limestone portal with stepped lintel in a rocky mound, the entrance is open, flat pitch black tunnel without door leaf, grey rocks",
+      "CoalMine": "coal mine: the same limestone portal in a rocky mound, open flat pitch black entrance without door leaf, black coal pile",
+      "IronMine": "iron ore mine: the same limestone portal in a rocky mound, open flat pitch black entrance without door leaf, rusty red ore pile",
+      "GoldMine": "gold mine: the same limestone portal in a rocky mound, open flat pitch black entrance without door leaf, yellow gold ore pile",
+      "PigFarm": "pig farm: wide stucco sty with thatched roof and a large empty earth yard in front of it with a low stone wall, no animals",
+      "Farm": "farm: wide stucco farmhouse with thatched roof and a big thatched maize store, corn cobs and sheaves, yard",
+      "DonkeyBreeder": "donkey stable: wide open-fronted thatched stable with stone posts, fenced empty earth yard and hay, no animals",
+      "Shipyard": "shipyard: large thatched boathouse with open front, planks, ropes, a dugout canoe rib frame"
+    },
+    "s5": {
+      "Skinner": "skinner's hut: small stucco hut with thatched roof and raw hides on wooden frames",
+      "Vineyard": "vineyard keeper's house: small stucco house with thatched roof and grape vines on a trellis",
+      "Winery": "winery: medium stucco house with thatched roof, wooden wine press, clay jars and grapes at the left; right of the door on the right-hand facade there is one small black work window, 0.9 times as wide as the door and 0.6 times as high, flat pitch black and completely empty, with a thin stone frame",
+      "Temple": "temple: medium steep stepped limestone pyramid with stairs, small red painted shrine with roof comb on top and feathered serpent heads at the foot; the entrance door is at ground level on the right-hand side; in the lowest terrace on the left-hand side there is one small black work window, 0.9 times as wide as the door and 0.7 times as high, flat pitch black and completely empty, with a thin stone frame",
+      "Tannery": "tannery: medium stucco house with thatched roof, round stone tanning vats and hanging leather at the left; right of the door on the right-hand facade there is one small black work window, 0.9 times as wide as the door and 0.7 times as high, flat pitch black and completely empty, with a thin stone frame",
+      "LeatherWorks": "leather workshop: medium stucco house with thatched roof, padded cotton and leather armour on a stand at the left; right of the entrance door one black workshop opening at ground level, as wide as the door and 0.8 times as high, flat pitch black and completely empty",
+      "Charburner": "charcoal burner: earth-covered charcoal mound without smoke beside a small stucco hut with thatched roof",
+      "BoundaryStone": "NOT a building: a single short carved limestone stela with a glyph face, on a small stone base, tiny"
+    }
+  },
+  "purple": [
+    "Vineyard",
+    "Winery"
+  ],
+  "mill_hub": [
+    -14,
+    -36
+  ],
+  "placement": {
+    "Headquarters": {
+      "scale": 0.27,
+      "door_y": 14
+    },
+    "Fortress": {
+      "scale": 0.265,
+      "door_y": 11
+    },
+    "Storehouse": {
+      "scale": 0.265,
+      "door_y": 13
+    },
+    "HarborBuilding": {
+      "scale": 0.27,
+      "door_y": 11
+    },
+    "Farm": {
+      "scale": 0.255,
+      "door_y": 9
+    },
+    "PigFarm": {
+      "scale": 0.255,
+      "door_y": 9
+    },
+    "DonkeyBreeder": {
+      "scale": 0.255,
+      "door_y": 9
+    },
+    "Shipyard": {
+      "scale": 0.255,
+      "door_y": 9
+    },
+    "GraniteMine": {
+      "scale": 0.3,
+      "door_y": 10
+    },
+    "CoalMine": {
+      "scale": 0.3,
+      "door_y": 9
+    },
+    "IronMine": {
+      "scale": 0.3,
+      "door_y": 9
+    },
+    "GoldMine": {
+      "scale": 0.3,
+      "door_y": 9
+    },
+    "Catapult": {
+      "door_y": 11
+    },
+    "Vineyard": {
+      "scale": 0.27,
+      "door_y": 10
+    },
+    "Temple": {
+      "scale": 0.27,
+      "door_y": 11
+    },
+    "Sawmill": {
+      "door_y": 7
+    },
+    "LeatherWorks": {
+      "door_y": 8
+    }
+  },
+  "boundary_stone": {
+    "rows": [
+      "...1.2.3...",
+      "..1122334..",
+      "..1122334..",
+      "..rtrrtre..",
+      "..lllmmmd..",
+      "..kkllkkd..",
+      "..lllmmmd..",
+      "..llkdmmd..",
+      "..lllmmmd..",
+      "..rkkkkrd..",
+      "..lllmmmd..",
+      ".lllllmmdd.",
+      ".mllllmmdd.",
+      "gdmmmmmdddg",
+      ".gg.....gg."
+    ],
+    "colors": {
+      "l": "#f4e4c4",
+      "m": "#d4b894",
+      "d": "#94704e",
+      "k": "#38241a",
+      "r": "#b83028",
+      "e": "#7c1c18",
+      "t": "#38c0a8",
+      "g": "#3c7c28"
+    }
+  },
+  "portraits": {
+    "first_image": 24,
+    "leaders": {
+      "Pakal": "King Pakal of Palenque, a noble Maya king in three-quarter view with aquiline nose, large jade ear spools, a jade bead collar and a high head-dress of long green quetzal feathers with a golden band",
+      "Sak Kuk": "Queen Sak Kuk, a Maya queen with black hair tied up high with a red and white band, jade ear ornaments, turquoise face paint lines and a white embroidered dress with a jade necklace",
+      "Jasaw": "King Jasaw of Tikal, a fierce Maya warrior king in side view wearing a helmet shaped like a jaguar head with open jaws, black and red face paint and a collar of shells"
+    }
+  }
+}
