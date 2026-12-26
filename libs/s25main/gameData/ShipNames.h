@@ -108,6 +108,18 @@ constexpr helpers::EnumArray<std::array<const char*, 55>, Nation> ship_names = {
     "Kabah",     "Labna",      "Sayil",       "Edzna",       "Becan",   "Xunantunich", "Lamanai",  "Altun-Ha",
     "Cancuen",   "Ceibal",     "Kaminaljuyu", "Uaxactun",    "Nakbe",   "Yaxha",       "Holmul",   "Piedras-Negras",
     "Tonina",    "Comalcalco", "Zac-Kuk",     "Yohl-Ik'nal", "Balam",   "Ek-Chuah",    "Yum-Kaax", "Hunahpu",
-    "Xbalanque", "Ixmucane",   "Usumacinta",  "Grijalva",    "Hondo",   "Belize",      "Peten"}}};
+    "Xbalanque", "Ixmucane",   "Usumacinta",  "Grijalva",    "Hondo",   "Belize",      "Peten"},
+   /* Apaches */
+   {"Cochise",      "Lozen",        "Geronimo",     "Victorio",      "Nana",
+    "Naiche",       "Juh",          "Loco",         "Chato",         "Mangas Coloradas",
+    "Cuchillo",     "Delgadito",    "Dahteste",     "Gouyen",        "Chihuahua",
+    "Taza",         "Mescalero",    "Chiricahua",   "Jicarilla",     "Lipan",
+    "Mimbreno",     "Tonto",        "Coyotero",     "Pinal",         "Aravaipa",
+    "Cibecue",      "Chokonen",     "Nednai",       "Bedonkohe",     "Quanah",
+    "Comanche",     "Kwahadi",      "Penateka",     "Ten Bears",     "Isatai",
+    "Buffalo Hump", "White Eagle",  "Red Feather",  "Thunderbird",   "Running Deer",
+    "Swift Arrow",  "Grey Wolf",    "Black Hawk",   "Morning Star",  "Rising Moon",
+    "Silver Fox",   "Wild Mustang", "Prairie Wind", "Dancing Bear",  "Big Sky",
+    "Gila",         "Pecos",        "Rio Grande",   "Sierra Blanca", "Dragoon"}}};
 
 //{"FloSoftius", "Demophobius", "Olivianus", "Spikeonius", "Nastius"};

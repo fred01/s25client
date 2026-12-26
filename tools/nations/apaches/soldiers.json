@@ -1,0 +1,14 @@
+{
+  "private": {"coat": "#b8683c", "skirt": "#d8a860", "belt": "#1040ff", "loincloth": "#1040ff", "sleeve": "#b8683c", "skin": "#b8683c", "hair": "#181010", "braids": "#181010", "trousers": "#d8a860", "boots": "#8a5428",
+    "hat": {"type": "band", "color": "#1040ff", "plumes": 2, "spread": 56, "size": 5.0, "width": 0.8}, "weapon": "axe", "shield": {"type": "round", "color": "#1040ff", "rim": "#e8d0a0", "boss": "#e8d0a0"}},
+  "privatefirstclass": {"coat": "#d8a860", "skirt": "#d8a860", "belt": "#1040ff", "loincloth": "#1040ff", "sleeve": "#d8a860", "skin": "#b8683c", "hair": "#181010", "braids": "#181010", "trousers": "#c08c48", "boots": "#8a5428",
+    "hat": {"type": "band", "color": "#c83020", "plumes": 3, "spread": 44, "size": 5.2, "width": 0.75}, "weapon": "spear", "shield": {"type": "round", "color": "#1040ff", "rim": "#c83020", "boss": "#f4e8c8"}},
+  "sergeant": {"coat": "#b8683c", "chest": "#fff4d8", "skirt": "#c83020", "belt": "#fff4d8", "loincloth": "#1040ff", "sleeve": "#b8683c", "forearm": "#e8b830", "skin": "#b8683c", "hair": "#181010", "braids": "#c83020", "trousers": "#e8c078", "boots": "#6a3c1c", "cloak": "#1040ff",
+    "hat": {"type": "band", "color": "#e8b830", "plumes": 4, "spread": 38, "size": 5.8, "width": 0.7}, "weapon": "axe"},
+  "officer": {"coat": "#f0dcae", "chest": "#c83020", "skirt": "#f0dcae", "belt": "#28a0a0", "loincloth": "#1040ff", "sleeve": "#f0dcae", "shoulders": "#1040ff", "skin": "#b8683c", "hair": "#181010", "braids": "#c83020", "trousers": "#f0dcae", "boots": "#8a5428",
+    "hat": {"type": "band", "color": "#28a0a0", "plumes": 5, "spread": 33, "size": 6.6, "width": 0.7}, "weapon": "spear", "shield": {"type": "round", "color": "#1040ff", "rim": "#fff4d8", "boss": "#c83020"}},
+  "general": {"leap": true, "coat": "#f8ecc8", "chest": "#ffd050", "skirt": "#f8ecc8", "belt": "#c83020", "loincloth": "#1040ff", "sleeve": "#f8ecc8", "shoulders": "#1040ff", "skin": "#b8683c", "hair": "#181010", "braids": "#c83020", "trousers": "#1040ff", "boots": "#c83020",
+    "hat": {"type": "band", "color": "#c83020", "plumes": 9, "spread": 24, "size": 6.6, "trail": "#c83020"}, "weapon": "axe"},
+  "scout": {"coat": "#c89850", "skirt": "#c89850", "belt": "#1040ff", "loincloth": "#1040ff", "sleeve": "#c89850", "skin": "#b8683c", "hair": "#181010", "braids": "#181010", "trousers": "#a87838", "boots": "#6a3c1c",
+    "hat": {"type": "band", "color": "#1040ff", "plumes": 1}, "weapon": "bow"}
+}

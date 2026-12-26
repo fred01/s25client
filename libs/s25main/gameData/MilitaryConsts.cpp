@@ -34,6 +34,8 @@ helpers::MultiArray<FightAnimation, NUM_SOLDIER_RANKS, 2> makeConsecutiveFightAn
 constexpr uint16_t FIRST_SLAVIC_FIGHT_IMG = 2140;
 /// First image of the mayan soldiers in rom_bobs
 constexpr uint16_t FIRST_MAYAN_FIGHT_IMG = 2470;
+/// First image of the apache soldiers in rom_bobs
+constexpr uint16_t FIRST_APACHE_FIGHT_IMG = 2800;
 
 /// Images of the hit soldiers follow the fight images: 2 (looking left and right) per rank
 constexpr std::array<uint16_t, NUM_SOLDIER_RANKS> makeConsecutiveHitImages(const uint16_t firstFightImg)
@@ -280,6 +282,7 @@ const helpers::EnumArray<helpers::MultiArray<FightAnimation, NUM_SOLDIER_RANKS, 
                                        {2122, 2123, 2124, 2125, 2126, 2127, 2128, 2129}}}}}};
     result[Nation::Slavs] = makeConsecutiveFightAnimations(FIRST_SLAVIC_FIGHT_IMG);
     result[Nation::Mayans] = makeConsecutiveFightAnimations(FIRST_MAYAN_FIGHT_IMG);
+    result[Nation::Apaches] = makeConsecutiveFightAnimations(FIRST_APACHE_FIGHT_IMG);
     return result;
 }();
 
@@ -290,4 +293,5 @@ const helpers::EnumArray<std::array<uint16_t, NUM_SOLDIER_RANKS>, Nation> HIT_SO
    {1372, 1374, 1376, 1378, 1380},
    {2130, 2132, 2134, 2136, 2138},
    makeConsecutiveHitImages(FIRST_SLAVIC_FIGHT_IMG),
-   makeConsecutiveHitImages(FIRST_MAYAN_FIGHT_IMG)}};
+   makeConsecutiveHitImages(FIRST_MAYAN_FIGHT_IMG),
+   makeConsecutiveHitImages(FIRST_APACHE_FIGHT_IMG)}};

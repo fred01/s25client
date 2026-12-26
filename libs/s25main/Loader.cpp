@@ -373,7 +373,7 @@ void Loader::LoadDummyGUIFiles()
         io.push(std::move(bmp));
     }
     libsiedler2::Archiv& io_new = files_["io_new"].archive;
-    for([[maybe_unused]] const auto id : helpers::range(27u))
+    for([[maybe_unused]] const auto id : helpers::range(30u))
     {
         auto bmp = std::make_unique<glArchivItem_Bitmap_Raw>();
         libsiedler2::PixelBufferBGRA buffer(1, 1);

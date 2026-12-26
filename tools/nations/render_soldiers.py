@@ -120,6 +120,7 @@ class Figure:
         self.torso = empty("torso", self.pelvis, (0, 0, 0))
         self.head = empty("head", self.torso, (0.2, 0, 8.2))
         t, coat = self.torso, c["coat"]
+        self.cloak = None
         prim("cone", t, (0, 0, 3.6), (2.7, 3.3, 3.6), coat, top=0.86)
         prim("ball", t, (0, 0, 6.6), (2.4, 3.3, 1.5), c.get("shoulders", coat))
         prim("cone", self.pelvis, (0, 0, -0.6), (3.3, 3.6, 1.6), c.get("skirt", coat), top=0.78)
@@ -161,6 +162,27 @@ class Figure:
             prim("ball", h, (2.4, 0, 4.6), (1.7, 1.6, 1.1), hat["rim"])
             for s in (-1, 1):
                 prim("cone", h, (-0.4, s * 1.9, 6.6), (0.9, 0.9, 1.2), hat["color"], top=0.2)
+        if "plumes" in hat:  # single feathers with dark tips at the back of the head, e.g. their number shows the rank
+            n = hat["plumes"]
+            fan = empty("plumes", h, (-1.6, 0, 4.0))
+            fan.rotation_euler = (0, math.radians(-22), 0)
+            for i in range(n):
+                a = (i - (n - 1) / 2) * hat.get("spread", 34)
+                y, z = math.sin(math.radians(a)), math.cos(math.radians(a))
+                size = hat.get("size", 4.6)
+                prim("ball", fan, (0, y * size * 0.6, z * size * 0.6), (0.5, hat.get("width", 0.95), size * 0.6), hat.get("plume", "#fffaf0"), rot=(-a, 0, 0))
+                prim("ball", fan, (0, y * size * 1.1, z * size * 1.1), (0.6, hat.get("width", 0.95), size * 0.24), hat.get("plume_tip", "#282020"), rot=(-a, 0, 0))
+        if "trail" in hat:  # feathers of a war bonnet along the whole back down to the feet
+            self.cloak = empty("trail", t, (-2.0, 0, 8.6))
+            prim("box", self.cloak, (-0.9, 0, -7.0), (0.35, 0.9, 7.4), hat["trail"])
+            for i in range(8):
+                for s in (-1, 1):
+                    z = -0.6 - i * 1.9
+                    prim("ball", self.cloak, (-1.1, s * 2.1, z), (0.4, 1.9, 0.72), hat.get("plume", "#fffaf0"), rot=(s * -20, 0, 0))
+                    prim("ball", self.cloak, (-1.1, s * 3.9, z - 0.6), (0.45, 0.75, 0.7), hat.get("plume_tip", "#282020"))
+        if "braids" in c:
+            for s in (-1, 1):
+                prim("cyl", h, (0.9, s * 2.4, -0.6), (0.75, 0.75, 2.4), c["braids"])
         if "feathers" in hat:  # fan of feathers across the head: colors from the outside to the inside
             fan = empty("fan", h, (-1.0, 0, 4.2))
             fan.rotation_euler = (0, math.radians(-18), 0)
@@ -233,7 +255,7 @@ class Figure:
         self.pelvis.location.z = 8.4 - drop
         self.torso.rotation_euler = (0, math.radians(g("lean")), math.radians(g("twist")))
         self.head.rotation_euler = (0, math.radians(-g("lean") * 0.6), 0)
-        if "cloak" in self.c:
+        if self.cloak:
             self.cloak.rotation_euler = (0, math.radians(g("cloak", 8)), 0)
         for side, (hip, kn) in self.legs.items():
             a = g("hip" + side) + crouch

@@ -235,6 +235,11 @@ def flag(kind, step):
             elif FLAGS["emblem"] == "step" and 0.14 < f < 0.54:  # golden step pyramid
                 g = 0.3 - 0.2 * (int(abs(f - 0.34) / 0.07) / 2)
                 dr.line((px, y0 + hh * s * (0.72 - 1.5 * g), px, y0 + hh * s * 0.72), fill=(250, 200, 60, 255))
+            elif FLAGS["emblem"] == "feathers" and 0.16 < f < 0.56:  # two white feathers with dark tips
+                g = (f - 0.16) % 0.2
+                if g < 0.12:
+                    dr.line((px, y0 + hh * s * (0.2 + g), px, y0 + hh * s * 0.72), fill=(255, 255, 255, 255))
+                    dr.line((px, y0 + hh * s * 0.66, px, y0 + hh * s * 0.8), fill=(30, 20, 16, 255))
             elif FLAGS["emblem"] == "sun" and 0.18 < f < 0.48:  # golden sun
                 g = np.sqrt(max(0, 1 - ((f - 0.33) / 0.15) ** 2)) * 0.2
                 dr.line((px, y0 + hh * s * (0.5 - g), px, y0 + hh * s * (0.5 + g)), fill=(250, 200, 60, 255))
@@ -281,7 +286,7 @@ def pack(folder, target):
     r = subprocess.run([packer, folder.name], cwd=folder.parent, input="\n", text=True, capture_output=True)
     out = folder.parent / (folder.name + ".NEW.LST")
     assert out.exists(), r.stdout[-500:] + r.stderr
-    out.replace(target)
+    shutil.move(out, target)  # the work dir may be on another disk
 
 
 def fresh(name):

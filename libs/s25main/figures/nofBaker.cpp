@@ -23,7 +23,7 @@ nofBaker::nofBaker(SerializedGameData& sgd, const unsigned obj_id) : nofWorkman(
 void nofBaker::DrawWorking(DrawPoint drawPt)
 {
     constexpr helpers::EnumArray<DrawPoint, Nation> workOffset = {
-      {{40, -4}, {-16, 8}, {-5, 9}, {-8, 7}, {-16, 8}, {-12, 17}, {-9, 19}}};
+      {{40, -4}, {-16, 8}, {-5, 9}, {-8, 7}, {-16, 8}, {-12, 17}, {-9, 19}, {-18, 18}}};
     constexpr helpers::EnumArray<std::array<DrawPoint, 8>, Nation> walkOffsets = {
       {// nation, step
        {{{10, 10}, {17, 12}, {24, 14}, {32, 14}, {34, 9}, {36, 4}, {38, -1}, {40, -4}}},
@@ -32,9 +32,12 @@ void nofBaker::DrawWorking(DrawPoint drawPt)
        {{{9, 11}, {11, 13}, {9, 15}, {7, 17}, {4, 15}, {1, 13}, {-2, 11}, {-5, 9}}},
        {{{9, 11}, {11, 13}, {7, 17}, {3, 20}, {-1, 17}, {-5, 14}, {-9, 12}, {-13, 10}}},
        {{{9, 11}, {11, 13}, {8, 16}, {5, 18}, {1, 18}, {-3, 18}, {-7, 18}, {-11, 17}}},
-       {{{9, 11}, {11, 13}, {8, 17}, {5, 19}, {2, 20}, {-2, 20}, {-5, 20}, {-8, 19}}}}};
+       {{{9, 11}, {11, 13}, {8, 17}, {5, 19}, {2, 20}, {-2, 20}, {-5, 20}, {-8, 19}}},
+       {{{9, 11}, {11, 13}, {8, 17}, {3, 19}, {-2, 19}, {-7, 19}, {-12, 19}, {-17, 18}}}}};
     constexpr helpers::EnumArray<std::array<Direction, 6>, Nation> walkdirection = {
       {{Direction::East, Direction::East, Direction::NorthEast, Direction::SouthWest, Direction::West, Direction::West},
+       {Direction::SouthEast, Direction::SouthWest, Direction::West, Direction::East, Direction::NorthEast,
+        Direction::NorthWest},
        {Direction::SouthEast, Direction::SouthWest, Direction::West, Direction::East, Direction::NorthEast,
         Direction::NorthWest},
        {Direction::SouthEast, Direction::SouthWest, Direction::West, Direction::East, Direction::NorthEast,

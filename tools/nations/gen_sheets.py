@@ -22,7 +22,7 @@ BG = "perfectly flat solid magenta (#FF00FF) background"
 BASE = """{refs}
 
 Generate a sprite sheet in a strict 4 columns x 2 rows grid (landscape), """ + BG + """, no ground shadows, no text, no grid lines, wide empty margins around every item, nothing touching another cell. Same fixed camera angle, same light from the upper left and same crisp pre-rendered pixel-art look as the reference, but for a new {style}.
-IMPORTANT: every building has exactly one clearly visible CLOSED wooden entrance door at ground level on its RIGHT-hand visible facade (the wall facing the lower RIGHT of the picture, as in the reference). No door on the left facade. No people, no animals, no smoke, no fire.
+IMPORTANT: every building has exactly one clearly visible CLOSED {door} at ground level on its RIGHT-hand visible facade (the wall facing the lower RIGHT of the picture, as in the reference). No door on the left facade. No people, no animals, no smoke, no fire.
 Cells, left to right, top row then bottom row:
 {cells}"""
 EDIT = """The attached image is the EDIT TARGET: a 4x2 sprite sheet of game buildings on flat magenta. Edit it and keep the exact same canvas size, positions, sizes, silhouettes, camera and flat #FF00FF background. """
@@ -57,7 +57,7 @@ def base(sheet):
     if first.exists() and sheet != first.stem:
         images.append(first)
         refs += " Image 2 is an already finished sheet of the NEW nation: match its materials, colours and level of detail exactly."
-    return run(BASE.format(refs=refs, style=cfg["style"], cells=cells), images, out_dir / f"{sheet}.png")
+    return run(BASE.format(refs=refs, style=cfg["style"], cells=cells, door=cfg.get("door", "wooden entrance door")), images, out_dir / f"{sheet}.png")
 
 
 def fix(sheet, instruction):

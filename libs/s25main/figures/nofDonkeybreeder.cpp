@@ -27,8 +27,8 @@ void nofDonkeybreeder::DrawWorking(DrawPoint drawPt)
 {
     const Nation nation = workplace->GetNation();
     constexpr helpers::EnumArray<DrawPoint, Nation> walk_start = {
-      {{2, 2}, {-6, -6}, {-7, -7}, {-7, -7}, {-6, -6}, {7, 7}, {7, 7}}};
-    const helpers::EnumArray<int8_t, Nation> walk_length = {22, 19, 19, 23, 19, 19, 19};
+      {{2, 2}, {-6, -6}, {-7, -7}, {-7, -7}, {-6, -6}, {7, 7}, {7, 7}, {7, 7}}};
+    const helpers::EnumArray<int8_t, Nation> walk_length = {22, 19, 19, 23, 19, 19, 19, 19};
     const unsigned color = world->GetPlayer(player).color;
 
     unsigned now_id = GAMECLIENT.Interpolate(9600, current_ev);

@@ -1,0 +1,182 @@
+{
+  "name": "Apaches",
+  "nation_index": 7,
+  "first_fight_id": 2800,
+  "first_overlay_id": 3600,
+  "flags": {
+    "poles": [
+      "#8c5a30",
+      "#e0cca0",
+      "#a03c28"
+    ],
+    "emblem": "feathers"
+  },
+  "sails": {
+    "cloth": "#e4cfa0",
+    "frame": "#7a4e28"
+  },
+  "door": "entrance: a reddish-brown wooden plank door or stiff hide flap in a wooden frame",
+  "style": "NORTH AMERICAN INDIAN nation (Plains Apache and Comanche, 18th century): tall conical TIPIS of pale cream buffalo hide with a bundle of wooden poles sticking out at the top and painted bands of red ochre, turquoise and black zigzag patterns; dome-shaped WICKIUPS (rounded huts of bent branches covered with golden-brown dry grass and brushwood); open brush arbors on wooden posts; palisades of pointed poles; hides, feathers, round painted shields and clay pots as decoration. Colours: cream hide, golden-brown grass, red ochre, turquoise. The entrance sits in a low wooden or hide-covered porch so that it is clearly visible. No stone masonry, no brick, no stucco, no tiles, no log cabins, no Maya pyramids. Shields and hides show only zigzags, rings, stars, suns or animals, never crosses or hooked signs",
+  "sheets": {
+    "s1": {
+      "Headquarters": "headquarters: the great painted council tipi of the chief, huge and tall, with big red sun and buffalo paintings, two smaller tipis attached left and behind, a row of feathered lances and shields, all on one low earth platform",
+      "Barracks": "barracks: one small wickiup behind a short palisade of pointed poles, with a bare thin vertical flag pole, no flag on it",
+      "Guardhouse": "guardhouse: one medium tipi with red zigzag band on a low palisaded earth platform, with a bare thin flag pole, no flag",
+      "Watchtower": "watchtower: a tall slender tower of thick poles, its lower part covered with painted hide, with an open lookout platform and a small pointed hide roof, bare thin flag pole on top, no flag",
+      "Fortress": "fortress: a large square palisade of pointed poles with four corner platforms, each with a small tipi roof, and a big painted tipi in the middle, gate at the right, bare flag pole, no flag",
+      "LookoutTower": "lookout tower: very slim tall open scaffold tower of bound poles with ladder and a small brushwood roof on top",
+      "Storehouse": "storehouse: a long large barrel-roofed lodge of bent poles covered with golden grass and hides, with bundles, clay pots and parfleche boxes at the left",
+      "HarborBuilding": "harbour house: a long large barrel-roofed grass lodge with a wooden crane and one tall slim scaffold tower of poles with an open empty iron fire basket on top, no flame, a birch canoe leaning at the left"
+    },
+    "s2": {
+      "Woodcutter": "woodcutter's hut: small wickiup, chopping block with axe, firewood pile",
+      "Fishery": "fisherman's hut: small wickiup, net and fish on a drying rack",
+      "Quarry": "stonemason's hut: small wickiup and a pile of cut grey stone blocks",
+      "Forester": "forester's hut: small wickiup and little green tree saplings beside it",
+      "Hunter": "hunter's hut: small tipi, deer antlers above the entrance and a stretched hide on a frame",
+      "Well": "well: small round well with a low rim of field stones, a little brushwood roof on two posts and a plain wooden windlass, NO bucket and NO rope, the shaft visible above the front rim is flat pitch black and empty, tiny. No door",
+      "Sawmill": "sawmill: medium long barrel-roofed grass lodge, logs and planks stacked in front of the left side; right of the entrance door the right-hand side has one black rectangular workshop opening in a wooden frame at ground level, 1.5 times as wide and 1.2 times as high as the door, flat pitch black and completely empty",
+      "Slaughterhouse": "slaughterhouse: medium barrel-roofed grass lodge, meat strips drying on a rack at the left; right of the door on the right-hand side there is one small black work window in a wooden frame, as wide as the door and 0.8 times as high, flat pitch black and completely empty"
+    },
+    "s3": {
+      "Brewery": "brewery: medium barrel-roofed grass lodge, big round clay jars at the left, a smoke hole with a short clay chimney, no smoke; empty ground in front of the right-hand side",
+      "Armory": "armoury smithy: medium hide-covered lodge with a short clay chimney without smoke, round painted shields and a spear on the wall; the left-hand side has one wide forge opening in a wooden frame at ground level, 1.8 times as wide and 1.3 times as high as the door, flat pitch black and completely empty, no anvil",
+      "Metalworks": "metalworks: medium hide-covered lodge with tools; right of the entrance door the right-hand side has one black rectangular workshop opening in a wooden frame at ground level, 1.3 times as wide and 1.3 times as high as the door, flat pitch black and completely empty",
+      "Ironsmelter": "iron smelter: medium hide-covered lodge with a big clay domed furnace with chimney at its left, no smoke; the furnace mouth is a tall black arch at ground level, 1.4 times as wide and 1.5 times as high as the door, flat pitch black and completely empty",
+      "Mill": "windmill body: tall slim tapering tower of poles covered with cream painted hide, small pointed top, WITHOUT any sails or blades (sails are added separately)",
+      "Bakery": "bakery: medium barrel-roofed grass lodge and at its left a big domed clay oven with short chimney, no smoke, a small dark hatch on the right side of the oven; the ground between oven and door is empty",
+      "Mint": "mint: medium richly painted wide tipi with a square hide-covered wooden porch lodge in front, a short clay chimney, no smoke, a chest with gold at the left; the right-hand wall of the porch lodge has the door and right of the door one black window in a wooden frame, 1.4 times as wide as the door and 0.8 times as high, flat pitch black and completely empty",
+      "Catapult": "catapult platform: low round platform walled with short pointed poles and a painted hide band, with a completely flat empty top of wooden planks, no catapult on it"
+    },
+    "s4": {
+      "GraniteMine": "granite mine: small portal of thick wooden poles with a painted hide lintel in a rocky mound, the entrance is open, flat pitch black tunnel without door leaf, grey rocks",
+      "CoalMine": "coal mine: the same pole portal in a rocky mound, open flat pitch black entrance without door leaf, black coal pile",
+      "IronMine": "iron ore mine: the same pole portal in a rocky mound, open flat pitch black entrance without door leaf, rusty red ore pile",
+      "GoldMine": "gold mine: the same pole portal in a rocky mound, open flat pitch black entrance without door leaf, yellow gold ore pile",
+      "PigFarm": "pig farm: a wickiup at the right with the door and a low open brush shelter, around a large empty earth yard with a low fence of poles, no animals",
+      "Farm": "farm: a large wickiup with the door at the right, a maize store on stilts, corn cobs, pumpkins and sheaves in the yard",
+      "DonkeyBreeder": "donkey stable: a tipi with the door at the right and at its left a long open-fronted brush arbor stable on posts, fenced empty earth yard and hay, no animals",
+      "Shipyard": "shipyard: large open-fronted brush arbor on posts with a lodge with the door at the right, planks, ropes and a half finished canoe"
+    },
+    "s5": {
+      "Skinner": "skinner's hut: small tipi with raw hides stretched on wooden frames at the left",
+      "Vineyard": "vineyard keeper's house: small wickiup and grape vines on a trellis at the left",
+      "Winery": "winery: medium barrel-roofed grass lodge, wooden wine press, clay jars and grapes at the left; right of the door on the right-hand side there is one small black work window in a wooden frame, 1.2 times as wide as the door and 0.9 times as high, flat pitch black and completely empty",
+      "Temple": "temple: medicine lodge, a tall wide painted tipi with a red sun, eagle feathers and one tall carved totem pole at the right end, with a low hide-covered porch; the entrance door is on the right-hand side; on the left-hand side of the porch there is one small black window in a wooden frame, 1.2 times as wide as the door and 0.9 times as high, flat pitch black and completely empty",
+      "Tannery": "tannery: medium barrel-roofed grass lodge, wooden tanning vats and hanging leather at the left; right of the door on the right-hand side there is one small black work window in a wooden frame, 1.2 times as wide as the door and 0.9 times as high, flat pitch black and completely empty",
+      "LeatherWorks": "leather workshop: medium hide-covered lodge, fringed leather shirts on a stand at the left; right of the entrance door one black workshop opening in a wooden frame at ground level, as wide as the door and 1.0 times as high, flat pitch black and completely empty",
+      "Charburner": "charcoal burner: earth-covered charcoal mound without smoke beside a small wickiup",
+      "BoundaryStone": "NOT a building: a single short carved wooden totem pole with a face, tiny"
+    }
+  },
+  "purple": [
+    "Vineyard",
+    "Winery"
+  ],
+  "portraits": {
+    "first_image": 27,
+    "leaders": {
+      "Cochise": "a wise Apache chief around 60 with long grey-black hair, red cloth headband, weathered face with strong cheekbones, buckskin shirt with a turquoise bead necklace, facing the viewer",
+      "Lozen": "an Apache woman warrior around 30 with long black hair, a beaded headband with one eagle feather, two lines of white paint on the cheeks, buckskin dress with fringes, three-quarter view",
+      "Geronimo": "a great war chief in side view with a magnificent war bonnet of many white eagle feathers with black tips and a red and turquoise beaded brow band, red face paint stripe, bone necklace"
+    }
+  },
+  "boundary_stone": {
+    "rows": [
+      "....w.w....",
+      "...wkwkw...",
+      "...12334...",
+      "..1122344..",
+      "12.lkmkd.43",
+      "112lmmdd433",
+      ".1.lkkkd.4.",
+      "...rrree...",
+      "...lkmkd...",
+      "...ytyyo...",
+      "...lrred...",
+      "...lmmdd...",
+      "...lmmdd...",
+      "..gmmddeg..",
+      "..gg...gg.."
+    ],
+    "colors": {
+      "w": "#f8f4e8",
+      "k": "#201410",
+      "l": "#d89858",
+      "m": "#b87840",
+      "d": "#7c4a24",
+      "r": "#c83020",
+      "e": "#7c1c14",
+      "y": "#f0c040",
+      "t": "#28a898",
+      "o": "#b08020",
+      "g": "#3c7c28"
+    }
+  },
+  "mill_hub": [
+    -6,
+    -38
+  ],
+  "placement": {
+    "Headquarters": {
+      "scale": 0.29,
+      "door_y": 12
+    },
+    "Fortress": {
+      "scale": 0.27,
+      "door_y": 11
+    },
+    "HarborBuilding": {
+      "scale": 0.28,
+      "door_y": 11
+    },
+    "Farm": {
+      "scale": 0.27,
+      "door_y": 9
+    },
+    "PigFarm": {
+      "scale": 0.265,
+      "door_y": 9
+    },
+    "DonkeyBreeder": {
+      "scale": 0.265,
+      "door_y": 9
+    },
+    "Shipyard": {
+      "scale": 0.265,
+      "door_y": 9
+    },
+    "GraniteMine": {
+      "scale": 0.3,
+      "door_y": 9
+    },
+    "CoalMine": {
+      "scale": 0.3,
+      "door_y": 9
+    },
+    "IronMine": {
+      "scale": 0.3,
+      "door_y": 9
+    },
+    "GoldMine": {
+      "scale": 0.3,
+      "door_y": 9
+    },
+    "Temple": {
+      "scale": 0.28,
+      "door_y": 11
+    },
+    "Vineyard": {
+      "scale": 0.27,
+      "door_y": 11
+    },
+    "Charburner": {
+      "scale": 0.29,
+      "door_y": 11
+    },
+    "Brewery": {
+      "scale": 0.3,
+      "door_y": 12
+    }
+  }
+}

@@ -35,7 +35,7 @@ nofArmorer::nofArmorer(SerializedGameData& sgd, const unsigned obj_id)
 void nofArmorer::DrawWorking(DrawPoint drawPt)
 {
     constexpr helpers::EnumArray<DrawPoint, Nation> offsets = {
-      {{-10, 15}, {-11, 9}, {-14, 16}, {-19, 1}, {-11, 9}, {-30, 18}, {-28, 18}}};
+      {{-10, 15}, {-11, 9}, {-14, 16}, {-19, 1}, {-11, 9}, {-30, 18}, {-28, 18}, {-36, 15}}};
 
     constexpr unsigned max_id = 280;
     const unsigned now_id = GAMECLIENT.Interpolate(max_id, current_ev);
@@ -71,6 +71,7 @@ unsigned short nofArmorer::GetCarryID() const
             case Nation::Babylonians: return 58; // babylonians use japanese shield carry-animation
             case Nation::Slavs: return 59;       // slavs use viking shield carry-animation
             case Nation::Mayans: return 60;      // mayans use african shield carry-animation
+            case Nation::Apaches: return 60;     // apaches use african shield carry-animation
         }
         RTTR_Assert(false);
         return 0;
