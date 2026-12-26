@@ -129,6 +129,26 @@ constexpr helpers::EnumArray<std::array<const char*, 55>, Nation> ship_names = {
     "Jade Dragon",   "Golden Dragon", "Black Tortoise", "White Tiger",  "Vermilion Bird", "Red Lantern", "Jade Emperor",
     "Lotus Blossom", "Plum Blossom",  "Silk Road",      "Morning Calm", "Heavenly Wind",  "Yangtze",     "Huang He",
     "Pearl River",   "Tai Shan",      "Kunlun",         "Penglai",      "Nanjing",        "Beijing",     "Chang'an",
-    "Luoyang",       "Hangzhou",      "Quanzhou",       "Guangzhou",    "Suzhou",         "Xiamen"}}};
+    "Luoyang",       "Hangzhou",      "Quanzhou",       "Guangzhou",    "Suzhou",         "Xiamen"},
+   /* Indians */
+   {"Ashoka",        "Akbar",           "Lakshmibai",
+    "Chandragupta",  "Rajaraja Chola",  "Rajendra Chola",
+    "Shivaji",       "Kanhoji Angre",   "Kunjali Marakkar",
+    "Prithviraj",    "Maharana Pratap", "Krishnadevaraya",
+    "Razia Sultana", "Mumtaz Mahal",    "Shah Jahan",
+    "Kalidasa",      "Aryabhata",       "Brahmagupta",
+    "Chanakya",      "Tansen",          "Rama",
+    "Sita",          "Arjuna",          "Draupadi",
+    "Hanuman",       "Garuda",          "Airavata",
+    "Matsya",        "Varuna",          "Samudra",
+    "Savitri",       "Shakuntala",      "Peacock Throne",
+    "Golden Lotus",  "Bengal Tiger",    "White Elephant",
+    "Royal Cobra",   "Monsoon",         "Spice Trader",
+    "Koh-i-Noor",    "Ganges",          "Yamuna",
+    "Indus",         "Narmada",         "Godavari",
+    "Kaveri",        "Brahmaputra",     "Himalaya",
+    "Malabar",       "Coromandel",      "Calicut",
+    "Lothal",        "Jaipur",          "Varanasi",
+    "Hampi"}}};
 
 //{"FloSoftius", "Demophobius", "Olivianus", "Spikeonius", "Nastius"};

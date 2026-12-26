@@ -10,9 +10,9 @@
 
 /// Umgekehrte Konvertierung: Gibt den Schildtyp für jede Nation an
 constexpr helpers::EnumArray<GoodType, Nation> SHIELD_TYPES = {
-  GoodType::ShieldAfricans, GoodType::ShieldJapanese, GoodType::ShieldRomans,
-  GoodType::ShieldVikings,  GoodType::ShieldJapanese, GoodType::ShieldVikings,
-  GoodType::ShieldAfricans, GoodType::ShieldAfricans, GoodType::ShieldJapanese};
+  GoodType::ShieldAfricans, GoodType::ShieldJapanese, GoodType::ShieldRomans,   GoodType::ShieldVikings,
+  GoodType::ShieldJapanese, GoodType::ShieldVikings,  GoodType::ShieldAfricans, GoodType::ShieldAfricans,
+  GoodType::ShieldJapanese, GoodType::ShieldJapanese};
 
 /// Macht ggf. aus den verschiedenen Schilden der Nationen jeweils immer das römische normale Schild für
 /// die Warensysteme usw

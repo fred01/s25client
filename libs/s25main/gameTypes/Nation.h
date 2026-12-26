@@ -17,11 +17,12 @@ enum class Nation : uint8_t
     Slavs,
     Mayans,
     Apaches,
-    Chinese
+    Chinese,
+    Indians
 };
 constexpr auto maxEnumValue(Nation)
 {
-    return Nation::Chinese;
+    return Nation::Indians;
 }
 
 /// Number of native nations

@@ -24,7 +24,7 @@ void LuaPlayerBase::Register(kaguya::State& state)
 #pragma region ConstDefs
 
     RTTR_LUA_REGISTER_ENUM(Nation, "NAT_", Africans, Japanese, Romans, Vikings, Babylonians, Slavs, Mayans, Apaches,
-                           Chinese);
+                           Chinese, Indians);
     RTTR_LUA_REGISTER_ENUM(Team, "TM_", None, Random, Team1, Team2, Team3, Team4, Random1To2, Random1To3, Random1To4);
 
     // Legacy variables

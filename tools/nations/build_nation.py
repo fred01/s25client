@@ -89,6 +89,10 @@ def cells(sheet):
                 f = a.astype(int)
                 spill = (np.minimum(f[..., 0], f[..., 2]) - f[..., 1] > 20) & (f[..., 0] < 1.6 * f[..., 2]) & (key(a)[1] > 0)
                 a[spill] = (f[spill].min(-1, keepdims=True) * np.array([1.25, 1.1, 0.9]) + np.array([14, 8, 2])).clip(0, 255)
+            if sheet in cfg.get("red_tint", {}):  # Correct the shade of red walls, otherwise the palette may turn them pink
+                f = a.astype(float)
+                red = (f[..., 0] > 1.5 * f[..., 1]) & (f[..., 0] > 1.4 * f[..., 2]) & (key(a)[1] > 0)
+                a[red] = (f[red] * cfg["red_tint"][sheet]).clip(0, 255)
         yield name, cell
 
 
@@ -245,6 +249,10 @@ def flag(kind, step):
                 hole = 0.09 if abs(f - 0.34) < 0.06 else 0
                 for s0 in (-1, 1):
                     dr.line((px, y0 + hh * s * (0.5 + s0 * hole), px, y0 + hh * s * (0.5 + s0 * max(g, hole))), fill=(250, 200, 60, 255))
+            elif FLAGS["emblem"] == "lotus" and 0.12 < f < 0.56:  # white lotus with three petals and golden base
+                g = max(0.5 * max(0, 1 - abs(f - 0.34) / 0.09), 0.36 * max(0, 1 - abs(f - 0.21) / 0.09), 0.36 * max(0, 1 - abs(f - 0.47) / 0.09), 0.1)
+                dr.line((px, y0 + hh * s * (0.7 - g), px, y0 + hh * s * 0.7), fill=(255, 244, 240, 255))
+                dr.line((px, y0 + hh * s * 0.68, px, y0 + hh * s * 0.8), fill=(250, 200, 60, 255))
             elif FLAGS["emblem"] == "sun" and 0.18 < f < 0.48:  # golden sun
                 g = np.sqrt(max(0, 1 - ((f - 0.33) / 0.15) ** 2)) * 0.2
                 dr.line((px, y0 + hh * s * (0.5 - g), px, y0 + hh * s * (0.5 + g)), fill=(250, 200, 60, 255))

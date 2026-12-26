@@ -136,6 +136,15 @@ class Figure:
                 b.rotation_euler = (math.radians(-s * lean), math.radians(-12), 0)
                 prim("cyl", b, (0, 0, z / 2), (0.35, 0.35, z / 2), "#f0c040")
                 prim("box", b, (-0.2, s * 1.9, z - 2.4), (0.25, 1.9, 2.2), c["banners"])
+        if "peacock" in c:  # tail of a peacock behind the back: colors of the eyes, of their rings and of the feathers
+            eye, ring, feather = c["peacock"]
+            fan = empty("peacock", t, (-2.8, 0, 4.0))
+            fan.rotation_euler = (0, math.radians(-14), 0)
+            for a in range(-105, 106, 30):
+                y, z = math.sin(math.radians(a)), math.cos(math.radians(a))
+                prim("ball", fan, (0, y * 5.5, z * 5.5), (0.4, 1.9, 5.5), feather, rot=(-a, 0, 0))
+                prim("ball", fan, (0, y * 10.6, z * 10.6), (0.6, 2.4, 2.4), ring)
+                prim("ball", fan, (0, y * 10.8, z * 10.8), (0.9, 1.75, 1.75), eye)
         h = self.head
         prim("ball", h, (0, 0, 2.3), (2.5, 2.45, 2.7), c["skin"])
         for s in (-1, 1):
@@ -179,6 +188,14 @@ class Figure:
             prim("cyl", h, (0, 0, 3.7), (2.85, 2.8, 0.9), hat["color"])
             prim("ball", h, (-0.7, 0, 5.9), (1.4, 1.4, 1.5), "#181010")
             prim("cyl", h, (-0.7, 0, 5.2), (1.5, 1.5, 0.4), hat["color"])
+        elif hat["type"] == "turban":  # wound cloth, optionally with a jewel and an upright crest above the forehead
+            k = hat.get("size", 1)
+            prim("ball", h, (-0.2, 0, 4.7), (3.4 * k, 3.5 * k, 1.6 * k), hat["color"])
+            prim("ball", h, (-0.4, 0, 6.2), (2.5 * k, 2.6 * k, 1.6 * k), hat["color"])
+            if "jewel" in hat:
+                prim("ball", h, (3.0 * k, 0, 5.1), (0.8, 1.0, 1.1), hat["jewel"])
+            if "crest" in hat:
+                prim("ball", h, (1.9 * k, 0, 8.6), (0.7, 1.0, 2.4), hat["crest"], rot=(0, -12, 0))
         elif hat["type"] == "animal":  # head of an animal worn as helmet: muzzle, ears
             prim("ball", h, (-0.2, 0, 4.0), (3.0, 3.0, 2.6), hat["color"])
             prim("ball", h, (2.4, 0, 4.6), (1.7, 1.6, 1.1), hat["rim"])
@@ -241,7 +258,11 @@ class Figure:
             prim(shape, self.shield, (-0.4, 1.2, 0), (big[0], big[1], big[2]), "#5a3a1c")
             prim(shape, self.shield, (0, 1.2, 0), (big[0], big[1] * 1.15, big[2] * 1.12), sd["rim"])
             prim(shape, self.shield, (0.35, 1.2, 0), big, sd["color"])
-            prim("ball", self.shield, (0.8, 1.2, 0.4), (0.6, 1.1, 1.1), sd["boss"])
+            if "studs" in sd:  # four studs instead of one boss
+                for y, z in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+                    prim("ball", self.shield, (0.8, 1.2 + y * 1.4, z * 1.4), (0.5, 0.75, 0.75), sd["studs"])
+            else:
+                prim("ball", self.shield, (0.8, 1.2, 0.4), (0.6, 1.1, 1.1), sd["boss"])
 
     def weapon(self, w):
         hd = self.wpn = empty("wpn", self.arms["R"][2], (0, 0, 0))
@@ -260,6 +281,16 @@ class Figure:
             prim("box", hd, (7.4, 0, 0.35), (1.3, 0.32, 0.9), steel, rot=(0, -14, 0))
             prim("cyl", hd, (0.9, 0, 0), (0.9, 0.9, 0.25), "#d8a830", rot=rx)
             prim("box", hd, (-1.6, 0, -0.6), (0.7, 0.35, 0.9), "#e02818")
+        elif w == "talwar":  # slim, strongly curved sabre
+            for i in range(6):
+                a = math.radians(i * 9)
+                prim("box", hd, (1.8 + 9 * math.sin(a), 0, 9 * (1 - math.cos(a))), (0.95, 0.32, 0.6 - i * 0.04), steel, rot=(0, -i * 9, 0))
+            prim("box", hd, (0.9, 0, 0), (0.3, 0.5, 1.4), "#d8a830")
+            prim("ball", hd, (-1.2, 0, 0), (0.5, 0.9, 0.9), "#d8a830")
+        elif w == "gada":  # mace with a big round head
+            prim("cyl", hd, (2.6, 0, 0), (0.5, 0.5, 4.2), wood, rot=rx)
+            prim("ball", hd, (7.2, 0, 0), (2.1, 1.9, 1.9), "#f0c040")
+            prim("cone", hd, (9.6, 0, 0), (0.6, 0.6, 0.9), "#fff0a0", rot=rx)
         elif w == "glaive":  # long shaft with a broad curved blade
             prim("cyl", hd, (1.0, 0, 0), (0.45, 0.45, 7.0), "#a03020", rot=rx)
             prim("box", hd, (9.4, 0, 0.3), (2.0, 0.32, 1.15), steel)

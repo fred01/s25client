@@ -171,7 +171,7 @@ f = SRC / "desktops/dskGameLobby.cpp"
 s = get(f)
 pos = s.index(f"Nation::{prev},") + len(f"Nation::{prev},")
 files[f] = s[:pos] + f" {nat}," + s[pos:]
-sub(SRC / "lua/LuaPlayerBase.cpp", f", {prev})", f", {prev}, {name})")
+sub(SRC / "lua/LuaPlayerBase.cpp", f"{prev});", f"{prev}, {name});")
 sub(ROOT / "doc/lua/functions.md", f"NAT_{prev.upper()}`", f"NAT_{prev.upper()}, NAT_{name.upper()}`")
 last = f"               < JOB_SPRITE_CONSTS[Job::Private].getBobId(Nation::{prev}));\n"
 sub(ROOT / "tests/s25Main/simple/testGameData.cpp", last, last

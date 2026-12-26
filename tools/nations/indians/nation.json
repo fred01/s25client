@@ -1,0 +1,529 @@
+{
+  "name": "Indians",
+  "nation_index": 9,
+  "first_fight_id": 3460,
+  "first_overlay_id": 4200,
+  "flags": {
+    "poles": [
+      "#c87828",
+      "#f0e8d8",
+      "#a83c30"
+    ],
+    "emblem": "lotus"
+  },
+  "sails": {
+    "cloth": "#f0a030",
+    "frame": "#8c3c20"
+  },
+  "door": "entrance: a turquoise-green painted wooden double door with brass studs in a white scalloped stone arch",
+  "style": "INDIAN nation (Rajasthan and the Mughal empire): walls of warm rose-red to salmon-orange SANDSTONE with white painted borders, scalloped arches, white onion domes with small golden finials, small open domed pavilions, pierced stone windows. Simple huts have curved golden-brown thatched roofs with drooping eaves; the headquarters and the mint are of white marble with gold. A few orange marigold garlands and brass jars. Colours: rose-red sandstone, white, gold, orange, turquoise doors. The stone is always a warm reddish orange, never pink, violet or magenta. It must look clearly different from the Babylonians: no beige mud brick, no blue glazed tiles, no stepped towers. No crosses, no hooked crosses, no crescents, no written characters or letters anywhere",
+  "sheets": {
+    "s1": {
+      "Headquarters": "headquarters: grand maharaja's palace of white marble and rose-red sandstone on a low stone terrace, one big white onion dome with golden finial in the middle, four small open domed pavilions on the corners of the roof, scalloped arches, two small stone elephants beside the entrance",
+      "Barracks": "barracks: tiny low guard house of rose-red sandstone with white battlements and a flat roof, with a bare thin vertical flag pole, no flag on it",
+      "Guardhouse": "guardhouse: small two-storey house of rose-red sandstone with white battlements, a flat roof and one small open domed pavilion on top, and a bare thin flag pole, no flag",
+      "Watchtower": "watchtower: tall slender round tower of rose-red sandstone with white bands and a small balcony, on top an open lookout pavilion on slim columns with a white onion dome, bare thin flag pole on top, no flag",
+      "Fortress": "fortress: large square Rajput fortress with high rose-red sandstone walls with rounded white-edged battlements, four round corner towers with small white domes and a big gatehouse, gate at the right, bare flag pole, no flag",
+      "LookoutTower": "lookout tower: very slim tall open scaffold tower of wooden poles with ladder and a small curved golden-brown thatched roof on top",
+      "Storehouse": "storehouse: big two-storey granary of rose-red sandstone with white scalloped arches and a flat roof with two small white domes, sacks of spices and rice, bales of cotton and brass jars at the left",
+      "HarborBuilding": "harbour house: large warehouse of rose-red sandstone with a flat roof and white parapet, a wooden crane and one tall slim round white stone lighthouse tower with an open empty iron fire basket on top, no flame, no roof above the basket"
+    },
+    "s2": {
+      "Woodcutter": "woodcutter's hut: small house of rose-red sandstone with white painted borders and a curved golden-brown thatched roof with drooping eaves, chopping block with axe, firewood pile",
+      "Fishery": "fisherman's hut: small house of rose-red sandstone with white painted borders and a curved golden-brown thatched roof with drooping eaves, drying nets and fish on a wooden rack",
+      "Quarry": "stonemason's hut: small house of rose-red sandstone with white painted borders and a curved golden-brown thatched roof with drooping eaves and a pile of cut grey stone blocks",
+      "Forester": "forester's hut: small house of rose-red sandstone with white painted borders and a curved golden-brown thatched roof with drooping eaves, little tree saplings and a small palm beside it",
+      "Hunter": "hunter's hut: small house of rose-red sandstone with white painted borders and a curved golden-brown thatched roof with drooping eaves, antlers over the gable and a stretched hide on a frame",
+      "Well": "well: small round well of rose-red sandstone with a white rim, a tiny white dome on two slim stone pillars and a plain wooden windlass, NO bucket and NO rope, the shaft visible above the front rim is flat pitch black and empty, tiny. No door",
+      "Sawmill": "sawmill: medium house of rose-red sandstone with a white scalloped cornice, a flat roof with parapet and one white onion dome, logs and planks stacked in front of the left facade; right of the entrance door the right-hand facade has one black rectangular workshop opening in a white stone frame at ground level, 1.5 times as wide and 1.2 times as high as the door, flat pitch black and completely empty",
+      "Slaughterhouse": "slaughterhouse: medium house of rose-red sandstone with a white scalloped cornice, a flat roof with parapet and one white onion dome, hams and sausages hanging on the left facade; right of the door on the right-hand facade there is one small black work window in a white stone frame, 1.0 times as wide as the door and 0.8 times as high, flat pitch black and completely empty"
+    },
+    "s3": {
+      "Brewery": "brewery: medium house of rose-red sandstone with a white scalloped cornice, a flat roof with parapet and one white onion dome, big round brown clay jars and a brass kettle at the left, small sandstone chimney, no smoke; empty ground in front of the right-hand facade",
+      "Armory": "armoury smithy: medium smithy of rose-red sandstone with a flat roof, white battlements and a sandstone chimney without smoke, small round shields with four brass studs and a curved sabre on the wall; the left-hand facade has one wide round-arched forge opening at ground level, 1.8 times as wide and 1.3 times as high as the door, flat pitch black and completely empty, no anvil",
+      "Metalworks": "metalworks: medium house of rose-red sandstone with a white scalloped cornice, a flat roof with parapet and one white onion dome, tools on the wall; right of the entrance door the right-hand facade has one black rectangular workshop opening in a white stone frame at ground level, 1.3 times as wide and 1.3 times as high as the door, flat pitch black and completely empty",
+      "Ironsmelter": "iron smelter: medium house of rose-red sandstone with a white scalloped cornice, a flat roof with parapet and one white onion dome, with a big round brown clay blast furnace with chimney at its left, no smoke; the furnace mouth is a tall black arch at ground level, 1.4 times as wide and 1.5 times as high as the door, flat pitch black and completely empty",
+      "Mill": "windmill body: tall slim round tapering tower of rose-red sandstone with white bands and a small white onion dome, WITHOUT any sails or blades (sails are added separately)",
+      "Bakery": "bakery: medium house of rose-red sandstone with a white scalloped cornice, a flat roof with parapet and one white onion dome, and at its left a big domed clay oven with short chimney, no smoke, a small dark hatch on the right side of the oven, baskets with flat breads; the ground between oven and door is empty",
+      "Mint": "mint: medium richly ornamented house of white marble with a golden onion dome, golden trimmings and a small chimney, no smoke, a chest with gold coins at the left; right of the door on the right-hand facade there is one black window in a golden frame, 1.4 times as wide as the door and 0.8 times as high, flat pitch black and completely empty",
+      "Catapult": "catapult platform: low round platform of rose-red sandstone blocks with small white battlements, with a completely flat empty stone top, no catapult on it"
+    },
+    "s4": {
+      "GraniteMine": "granite mine: small portal of carved rose-red sandstone with a white scalloped arch in a rocky mound, the entrance is open, flat pitch black tunnel without door leaf, grey rocks",
+      "CoalMine": "coal mine: the same portal of carved rose-red sandstone with a white scalloped arch in a rocky mound, open flat pitch black entrance without door leaf, black coal pile",
+      "IronMine": "iron ore mine: the same portal of carved rose-red sandstone with a white scalloped arch in a rocky mound, open flat pitch black entrance without door leaf, rusty red ore pile",
+      "GoldMine": "gold mine: the same portal of carved rose-red sandstone with a white scalloped arch in a rocky mound, open flat pitch black entrance without door leaf, yellow gold ore pile",
+      "PigFarm": "pig farm: a small house of rose-red sandstone with white painted borders and a curved golden-brown thatched roof with drooping eaves with the door at the right and a low open shelter with thatched roof, around a large empty earth yard with a low wooden fence, no animals",
+      "Farm": "farm: wide farmhouse of rose-red sandstone with white borders, a curved golden-brown thatched roof and the door at the right, a round clay grain store with a thatched cone roof, sheaves and baskets of grain in the yard",
+      "DonkeyBreeder": "donkey stable: a small house of rose-red sandstone with white painted borders and a curved golden-brown thatched roof with drooping eaves with the door at the right and at its left a long open-fronted stable with thatched roof on wooden posts, fenced empty earth yard and hay, no animals",
+      "Shipyard": "shipyard: large boathouse with open front and thatched roof on wooden posts, a small rose-red sandstone house with the door at the right, planks, ropes, a half finished wooden ship hull"
+    },
+    "s5": {
+      "Skinner": "skinner's hut: small house of rose-red sandstone with white painted borders and a curved golden-brown thatched roof with drooping eaves and raw hides on wooden frames at the left",
+      "Vineyard": "vineyard keeper's house: small house of rose-red sandstone with white painted borders and a curved golden-brown thatched roof with drooping eaves and grape vines on a wooden trellis at the left",
+      "Winery": "winery: medium house of rose-red sandstone with a white scalloped cornice, a flat roof with parapet and one white onion dome, wooden wine press, clay jars and grapes at the left; right of the door on the right-hand facade there is one small black work window in a white stone frame, 1.1 times as wide as the door and 0.9 times as high, flat pitch black and completely empty",
+      "Temple": "temple: tall slender temple tower of carved golden-yellow sandstone with a curved beehive-shaped spire full of ribs and a golden finial, a small brass oil lamp stand without flame in front of the left side; the entrance door is at ground level on the right-hand side; on the left-hand side of the ground floor there is one small black window in a stone frame, 1.2 times as wide as the door and 0.9 times as high, flat pitch black and completely empty. Only floral carvings, no figures of gods",
+      "Tannery": "tannery: medium house of rose-red sandstone with a white scalloped cornice, a flat roof with parapet and one white onion dome, round stone vats with red and yellow dye and hanging leather at the left; right of the door on the right-hand facade there is one small black work window in a white stone frame, 1.1 times as wide as the door and 0.9 times as high, flat pitch black and completely empty",
+      "LeatherWorks": "leather workshop: medium house of rose-red sandstone with a white scalloped cornice, a flat roof with parapet and one white onion dome, leather armour on a stand and saddles at the left; right of the entrance door one black workshop opening in a white stone frame at ground level, as wide as the door and 1.0 times as high, flat pitch black and completely empty",
+      "Charburner": "charcoal burner: earth-covered charcoal mound without smoke beside a small house of rose-red sandstone with white painted borders and a curved golden-brown thatched roof with drooping eaves",
+      "BoundaryStone": "NOT a building: a single short white stone pillar with a lotus capital, tiny"
+    }
+  },
+  "purple": [
+    "Vineyard",
+    "Winery"
+  ],
+  "red_tint": {
+    "s2": [
+      1,
+      1.05,
+      0.8
+    ],
+    "s3": [
+      1,
+      1.07,
+      0.75
+    ],
+    "s4": [
+      1,
+      1.05,
+      0.8
+    ],
+    "s5": [
+      1,
+      1.05,
+      0.8
+    ]
+  },
+  "placement": {
+    "Headquarters": {
+      "scale": 0.28,
+      "door_y": 13
+    },
+    "Fortress": {
+      "scale": 0.275,
+      "door_y": 11
+    },
+    "HarborBuilding": {
+      "scale": 0.28,
+      "door_y": 11
+    },
+    "Storehouse": {
+      "scale": 0.28,
+      "door_y": 13
+    },
+    "Farm": {
+      "scale": 0.262,
+      "door_y": 9
+    },
+    "PigFarm": {
+      "scale": 0.265,
+      "door_y": 9
+    },
+    "DonkeyBreeder": {
+      "scale": 0.265,
+      "door_y": 9
+    },
+    "Shipyard": {
+      "scale": 0.262,
+      "door_y": 9
+    },
+    "GraniteMine": {
+      "scale": 0.3,
+      "door_y": 9
+    },
+    "CoalMine": {
+      "scale": 0.3,
+      "door_y": 9
+    },
+    "IronMine": {
+      "scale": 0.3,
+      "door_y": 9
+    },
+    "GoldMine": {
+      "scale": 0.3,
+      "door_y": 9
+    },
+    "Temple": {
+      "scale": 0.255,
+      "door_y": 11
+    },
+    "Vineyard": {
+      "scale": 0.275,
+      "door_y": 11
+    },
+    "Charburner": {
+      "scale": 0.285,
+      "door_y": 11
+    },
+    "Catapult": {
+      "door_y": 9
+    },
+    "Watchtower": {
+      "scale": 0.29,
+      "door_y": 9
+    },
+    "Barracks": {
+      "scale": 0.3,
+      "door_y": 9
+    },
+    "Guardhouse": {
+      "scale": 0.3,
+      "door_y": 9
+    },
+    "Winery": {
+      "scale": 0.255,
+      "door_y": 12
+    },
+    "Tannery": {
+      "scale": 0.268,
+      "door_y": 13
+    },
+    "LeatherWorks": {
+      "scale": 0.268,
+      "door_y": 7
+    },
+    "Well": {
+      "scale": 0.3,
+      "door_y": 4
+    }
+  },
+  "mill_hub": [
+    -6,
+    -38
+  ],
+  "portraits": {
+    "first_image": 33,
+    "leaders": {
+      "Ashoka": "Emperor Ashoka of the Maurya empire, a calm wise man around 45 with brown skin, moustache, golden crown with a lotus ornament, heavy golden earrings and necklace, white and saffron-yellow robe over one shoulder, facing the viewer",
+      "Akbar": "Akbar the Great, Mughal emperor, a strong man around 40 with brown skin and drooping black moustache, small tight red and gold turban with a jewel and a feather, pearl necklaces, white and gold robe, three-quarter view",
+      "Lakshmibai": "Rani Lakshmibai of Jhansi, a determined warrior queen around 28 with brown skin, black hair under a red turban with pearl strings and a golden jewel, pearl necklaces, red and gold garment with a light breastplate, looking to the side into the distance"
+    }
+  },
+  "boundary_stone": {
+    "rows": [
+      ".....y.....",
+      "....yyo....",
+      "....wlm....",
+      "..rwwlmme..",
+      ".rrwllmmde.",
+      "..rwllmde..",
+      "...yyyoo...",
+      "...12234...",
+      "...11234...",
+      "...12234...",
+      "...yyyoo...",
+      "....wlm....",
+      "....wlm....",
+      "...wwlmm...",
+      "..gwwlmmg.."
+    ],
+    "colors": {
+      "y": "#ffd850",
+      "o": "#c08820",
+      "w": "#ffffff",
+      "l": "#ece4d8",
+      "m": "#c8beb0",
+      "d": "#94887c",
+      "r": "#f0a0a0",
+      "e": "#c06868",
+      "g": "#5c8c30"
+    }
+  },
+  "ship_names": [
+    "Ashoka",
+    "Akbar",
+    "Lakshmibai",
+    "Chandragupta",
+    "Rajaraja Chola",
+    "Rajendra Chola",
+    "Shivaji",
+    "Kanhoji Angre",
+    "Kunjali Marakkar",
+    "Prithviraj",
+    "Maharana Pratap",
+    "Krishnadevaraya",
+    "Razia Sultana",
+    "Mumtaz Mahal",
+    "Shah Jahan",
+    "Kalidasa",
+    "Aryabhata",
+    "Brahmagupta",
+    "Chanakya",
+    "Tansen",
+    "Rama",
+    "Sita",
+    "Arjuna",
+    "Draupadi",
+    "Hanuman",
+    "Garuda",
+    "Airavata",
+    "Matsya",
+    "Varuna",
+    "Samudra",
+    "Savitri",
+    "Shakuntala",
+    "Peacock Throne",
+    "Golden Lotus",
+    "Bengal Tiger",
+    "White Elephant",
+    "Royal Cobra",
+    "Monsoon",
+    "Spice Trader",
+    "Koh-i-Noor",
+    "Ganges",
+    "Yamuna",
+    "Indus",
+    "Narmada",
+    "Godavari",
+    "Kaveri",
+    "Brahmaputra",
+    "Himalaya",
+    "Malabar",
+    "Coromandel",
+    "Calicut",
+    "Lothal",
+    "Jaipur",
+    "Varanasi",
+    "Hampi"
+  ],
+  "offsets": {
+    "shield": "Japanese",
+    "smoke": {
+      "Brewery": [
+        1,
+        -21,
+        -43
+      ],
+      "Armory": [
+        2,
+        -37,
+        -31
+      ],
+      "Ironsmelter": [
+        1,
+        -22,
+        -31
+      ],
+      "Charburner": [
+        2,
+        -42,
+        -7
+      ],
+      "Bakery": [
+        4,
+        -36,
+        -23
+      ],
+      "Mint": [
+        4,
+        26,
+        -44
+      ]
+    },
+    "armor_sign": {
+      "Barracks": [
+        9,
+        -10
+      ],
+      "Guardhouse": [
+        8,
+        -11
+      ],
+      "Watchtower": [
+        9,
+        -8
+      ],
+      "Fortress": [
+        11,
+        -9
+      ]
+    },
+    "troops_flag": [
+      [
+        -30,
+        -32
+      ],
+      [
+        -19,
+        -51
+      ],
+      [
+        2,
+        -90
+      ],
+      [
+        13,
+        -60
+      ]
+    ],
+    "troops_flag_hq": [
+      -16,
+      -87
+    ],
+    "border_flag": [
+      [
+        19,
+        -8
+      ],
+      [
+        19,
+        -12
+      ],
+      [
+        15,
+        -40
+      ],
+      [
+        -62,
+        -38
+      ]
+    ],
+    "harbor": {
+      "builder": [
+        -50,
+        24
+      ],
+      "boards": [
+        -88,
+        0
+      ],
+      "stones": [
+        -78,
+        16
+      ],
+      "fire": [
+        5,
+        -74
+      ]
+    },
+    "donkeys": [
+      [
+        -50,
+        8
+      ],
+      [
+        -28,
+        16
+      ],
+      [
+        -38,
+        10
+      ]
+    ],
+    "pigs": [
+      [
+        -45,
+        7
+      ],
+      [
+        -30,
+        6
+      ],
+      [
+        -32,
+        15
+      ],
+      [
+        -18,
+        10
+      ],
+      [
+        -40,
+        13
+      ]
+    ],
+    "brewer": [
+      15,
+      21
+    ],
+    "pigbreeder": [
+      17,
+      19
+    ],
+    "pigbreeder_start": [
+      8,
+      8
+    ],
+    "donkeybreeder_start": [
+      7,
+      7
+    ],
+    "baker": [
+      -18,
+      18
+    ],
+    "baker_walk": [
+      [
+        9,
+        11
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        8,
+        17
+      ],
+      [
+        3,
+        19
+      ],
+      [
+        -2,
+        19
+      ],
+      [
+        -7,
+        19
+      ],
+      [
+        -12,
+        19
+      ],
+      [
+        -17,
+        18
+      ]
+    ],
+    "well": [
+      10,
+      -1
+    ],
+    "well_walk": [
+      [
+        7,
+        7
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        13,
+        10
+      ],
+      [
+        16,
+        10
+      ],
+      [
+        18,
+        9
+      ],
+      [
+        19,
+        8
+      ],
+      [
+        20,
+        7
+      ],
+      [
+        21,
+        6
+      ]
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "private": {"coat": "#f4ecd8", "skirt": "#f4ecd8", "belt": "#1040ff", "sleeve": "#bc7c48", "skin": "#bc7c48", "trousers": "#f4ecd8", "boots": "#bc7c48",
+    "hat": {"type": "turban", "color": "#1040ff"}, "weapon": "spear"},
+  "privatefirstclass": {"coat": "#f08c20", "skirt": "#f08c20", "belt": "#1040ff", "sleeve": "#1040ff", "skin": "#bc7c48", "trousers": "#f4ecd8", "boots": "#8c3c20",
+    "hat": {"type": "turban", "color": "#1040ff", "jewel": "#ffd850"}, "weapon": "talwar", "shield": {"type": "round", "color": "#402820", "rim": "#e8c050", "boss": "#ffd850", "studs": "#ffd850"}},
+  "sergeant": {"coat": "#c02c20", "chest": "#d8dce0", "skirt": "#c02c20", "belt": "#e8c050", "sleeve": "#c02c20", "shoulders": "#c0c4c8", "forearm": "#c0c4c8", "skin": "#bc7c48", "beard": "#181010", "trousers": "#f4ecd8", "boots": "#8c3c20", "cloak": "#1040ff",
+    "hat": {"type": "turban", "color": "#f08c20", "jewel": "#ffd850", "crest": "#fffaf0"}, "weapon": "gada"},
+  "officer": {"coat": "#98a0a8", "chest": "#ffd850", "skirt": "#98a0a8", "belt": "#c02c20", "sleeve": "#98a0a8", "shoulders": "#c0c8d0", "forearm": "#e8c050", "skin": "#bc7c48", "trousers": "#c02c20", "boots": "#5c3018", "cloak": "#1040ff",
+    "hat": {"type": "helmet", "color": "#e0e4e8", "rim": "#ffd850", "aventail": "#98a0a8", "tassel": "#1040ff"}, "weapon": "talwar", "shield": {"type": "round", "color": "#1040ff", "rim": "#ffd850", "boss": "#ffd850", "studs": "#ffd850"}},
+  "general": {"leap": true, "coat": "#ffd040", "chest": "#fff0a0", "skirt": "#fff4e0", "belt": "#1040ff", "sleeve": "#1040ff", "shoulders": "#ffe070", "forearm": "#ffd040", "skin": "#bc7c48", "trousers": "#1040ff", "boots": "#c08820", "peacock": ["#1040ff", "#ffd040", "#28a048"],
+    "hat": {"type": "turban", "color": "#d02c20", "jewel": "#ffe860", "crest": "#fffaf0", "size": 1.15}, "weapon": "talwar"},
+  "scout": {"coat": "#a87840", "skirt": "#a87840", "belt": "#1040ff", "sleeve": "#a87840", "skin": "#bc7c48", "trousers": "#e0d4b8", "boots": "#5c3018", "cloak": "#1040ff",
+    "hat": {"type": "turban", "color": "#3c8c40"}, "weapon": "bow"}
+}
