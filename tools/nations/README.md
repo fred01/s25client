@@ -159,7 +159,7 @@ python3 add_tables.py <нация> <work>/consts.txt
 - `gameData/MilitaryConsts.cpp` — `makeConsecutiveFightAnimations(first_fight_id)` и `HIT_SOLDIERS`;
 - `gameData/ShieldConsts.h`, `gameData/ShipNames.h` (55 имён), `gameData/PortraitConsts.h` (лидеры);
 - `buildings/nobUsual.cpp` — ослики и свиньи; `buildings/nobHarborBuilding.cpp` — 5 таблиц и ветка огня;
-- `figures/`: Armorer (ещё `switch` со щитом), Baker (3 таблицы), Brewer, Butcher, Carpenter,
+- `figures/`: Armorer, Baker (3 таблицы), Brewer, Butcher, Carpenter,
   Donkeybreeder (2), Ironfounder, LeatherWorker, Metalworker, Miller (2), Miner, Minter, Pigbreeder (2),
   Tanner, TempleServant, Vintner, Wellguy (3);
 - `lua/LuaPlayerBase.cpp` — `NAT_...`; `desktops/dskGameLobby.cpp` — порядок в лобби.

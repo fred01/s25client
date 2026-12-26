@@ -61,19 +61,14 @@ unsigned short nofArmorer::GetCarryID() const
         return 56;
     else
     {
-        // Je nach Nation einen bestimmtem Schild fertigen
-        switch(world->GetPlayer(player).nation)
+        // The picture depends on the type of the shield which the nation uses
+        switch(SHIELD_TYPES[world->GetPlayer(player).nation])
         {
-            case Nation::Africans: return 60; //-V525
-            case Nation::Japanese: return 58;
-            case Nation::Romans: return 57;
-            case Nation::Vikings: return 59;
-            case Nation::Babylonians: return 58; // babylonians use japanese shield carry-animation
-            case Nation::Slavs: return 59;       // slavs use viking shield carry-animation
-            case Nation::Mayans: return 60;      // mayans use african shield carry-animation
-            case Nation::Apaches: return 60;     // apaches use african shield carry-animation
-            case Nation::Chinese: return 58;     // same shield as the Japanese
-            case Nation::Indians: return 58;     // same shield as the Japanese
+            case GoodType::ShieldRomans: return 57;
+            case GoodType::ShieldJapanese: return 58;
+            case GoodType::ShieldVikings: return 59;
+            case GoodType::ShieldAfricans: return 60;
+            default: break;
         }
         RTTR_Assert(false);
         return 0;

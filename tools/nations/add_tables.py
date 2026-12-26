@@ -159,12 +159,6 @@ figure("Wellguy", "offsets", pt(off["well"]))
 figure("Wellguy", "walkoffsets", pts(off["well_walk"]))
 D = "{" + ", ".join("Direction::" + d for d in ("SouthEast", "East", "NorthEast", "SouthWest", "West", "NorthWest")) + "}"
 figure("Wellguy", "walkdirection", D)
-f = SRC / "figures/nofArmorer.cpp"
-s = get(f)
-known = dict((g, int(i)) for g, i in re.findall(r"case Nation::(\w+): return (\d+);", s))
-image = known[off["shield"]]
-line = re.search(rf"            case Nation::{prev}: return \d+;[^\n]*\n", s)
-files[f] = s[:line.end()] + f"            case {nat}: return {image}; // same shield as the {off['shield']}\n" + s[line.end():]
 
 # ---- Lobby, Lua, tests ----
 f = SRC / "desktops/dskGameLobby.cpp"
