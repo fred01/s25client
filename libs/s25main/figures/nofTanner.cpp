@@ -21,7 +21,7 @@ nofTanner::nofTanner(SerializedGameData& sgd, const unsigned obj_id) : nofWorkma
 void nofTanner::DrawWorking(DrawPoint drawPt)
 {
     constexpr helpers::EnumArray<DrawPoint, Nation> offsets = {
-      {{28, -14}, {28, -8}, {-14, -22}, {-5, -25}, {17, -35}, {29, -10}, {22, -12}, {28, -11}}};
+      {{28, -14}, {28, -8}, {-14, -22}, {-5, -25}, {17, -35}, {29, -10}, {22, -12}, {28, -11}, {24, -12}}};
 
     const unsigned now_id = GAMECLIENT.Interpolate(136, current_ev);
 

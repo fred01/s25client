@@ -1,0 +1,14 @@
+{
+  "private": {"coat": "#1040ff", "skirt": "#1040ff", "belt": "#f0e4c0", "sleeve": "#1040ff", "skin": "#ecc08c", "hair": "#181010", "trousers": "#e8dcb8", "boots": "#383028",
+    "hat": {"type": "cone", "color": "#e8c468", "rim": "#b88838"}, "weapon": "spear"},
+  "privatefirstclass": {"coat": "#c82c1c", "chest": "#f4e0a0", "skirt": "#c82c1c", "belt": "#1040ff", "sleeve": "#1040ff", "skin": "#ecc08c", "hair": "#181010", "trousers": "#e8dcb8", "boots": "#383028",
+    "hat": {"type": "knot", "color": "#c82c1c"}, "weapon": "dao", "shield": {"type": "round", "color": "#1040ff", "rim": "#e8c050", "boss": "#c82c1c"}},
+  "sergeant": {"coat": "#8c949c", "chest": "#c8d0d8", "skirt": "#c82c1c", "belt": "#5c3018", "sleeve": "#1040ff", "shoulders": "#8c949c", "skin": "#ecc08c", "hair": "#181010", "trousers": "#4c4038", "boots": "#282020", "cloak": "#1040ff",
+    "hat": {"type": "helmet", "color": "#b8c0c8", "rim": "#808890", "aventail": "#8c949c", "tassel": "#e02818"}, "weapon": "glaive"},
+  "officer": {"coat": "#208868", "chest": "#ffd850", "skirt": "#208868", "belt": "#c82c1c", "sleeve": "#1040ff", "shoulders": "#ffd850", "forearm": "#d8a830", "skin": "#ecc08c", "hair": "#181010", "trousers": "#4c4038", "boots": "#282020", "cloak": "#1040ff",
+    "hat": {"type": "helmet", "color": "#f0c040", "rim": "#c88c28", "aventail": "#208868", "tassel": "#1040ff"}, "weapon": "dao", "shield": {"type": "round", "color": "#1040ff", "rim": "#ffd850", "boss": "#ffd850"}},
+  "general": {"leap": true, "coat": "#f0c040", "chest": "#fff0a0", "skirt": "#c82c1c", "belt": "#c82c1c", "sleeve": "#c82c1c", "shoulders": "#ffe070", "forearm": "#f0c040", "skin": "#ecc08c", "hair": "#181010", "beard": "#c8c0b4", "trousers": "#c82c1c", "boots": "#282020", "banners": "#1040ff",
+    "hat": {"type": "helmet", "color": "#ffd850", "rim": "#fff0a0", "tassel": "#e02818", "pheasant": "#b86820"}, "weapon": "glaive"},
+  "scout": {"coat": "#4c8048", "skirt": "#4c8048", "belt": "#1040ff", "sleeve": "#4c8048", "skin": "#ecc08c", "hair": "#181010", "trousers": "#c8b888", "boots": "#383028", "cloak": "#1040ff",
+    "hat": {"type": "cone", "color": "#d8b458", "rim": "#a87830"}, "weapon": "bow"}
+}

@@ -163,7 +163,8 @@ void nobUsual::Draw(DrawPoint drawPt)
            {{{3, -22}, {16, -22}, {30, -22}}},
            {{{-50, 1}, {-33, -1}, {-17, -3}}},
            {{{-50, 12}, {-33, 9}, {-17, 7}}},
-           {{{-64, 10}, {-52, 5}, {-44, 12}}}}};
+           {{{-64, 10}, {-52, 5}, {-44, 12}}},
+           {{{-50, 12}, {-38, 18}, {-25, 13}}}}};
         // Animations-IDS des Esels
         const std::array<unsigned char, 25> DONKEY_ANIMATION = {
           {0, 1, 2, 3, 4, 5, 6, 7, 7, 7, 6, 5, 4, 4, 5, 6, 5, 7, 6, 5, 4, 3, 2, 1, 0}};
@@ -192,17 +193,17 @@ void nobUsual::Draw(DrawPoint drawPt)
     else if(bldType_ == BuildingType::PigFarm && this->HasWorker())
     {
         // Position der 5 Schweinchen für alle 4 Völker (1. ist das große Schwein)
-        constexpr helpers::EnumArray<std::array<DrawPoint, 5>, Nation> PIG_POSITIONS = {{
-          //  gr. S. 1.klS 2. klS usw
-          {{{3, -8}, {17, 3}, {-12, 4}, {-2, 10}, {-22, 11}}},      // Afrikaner
-          {{{-16, 0}, {-37, 0}, {-32, 8}, {-16, 10}, {-22, 18}}},   // Japaner
-          {{{-15, 0}, {-4, 9}, {-22, 10}, {2, 19}, {-15, 20}}},     // Römer
-          {{{5, -5}, {25, -12}, {-7, 7}, {-23, 11}, {-10, 14}}},    // Wikinger
-          {{{-16, 5}, {-37, 5}, {-32, -1}, {-16, 15}, {-27, 18}}},  // Babylonier
-          {{{-32, 4}, {-44, 9}, {-24, 10}, {-36, 15}, {-18, 6}}},   // Slawen
-          {{{-30, 8}, {-43, 11}, {-22, 13}, {-36, 18}, {-14, 10}}}, // Maya
-          {{{-42, 8}, {-56, 8}, {-48, 14}, {-62, 13}, {-34, 14}}}   // Apaches
-        }};
+        constexpr helpers::EnumArray<std::array<DrawPoint, 5>, Nation> PIG_POSITIONS = {
+          {                                                          //  gr. S. 1.klS 2. klS usw
+           {{{3, -8}, {17, 3}, {-12, 4}, {-2, 10}, {-22, 11}}},      // Afrikaner
+           {{{-16, 0}, {-37, 0}, {-32, 8}, {-16, 10}, {-22, 18}}},   // Japaner
+           {{{-15, 0}, {-4, 9}, {-22, 10}, {2, 19}, {-15, 20}}},     // Römer
+           {{{5, -5}, {25, -12}, {-7, 7}, {-23, 11}, {-10, 14}}},    // Wikinger
+           {{{-16, 5}, {-37, 5}, {-32, -1}, {-16, 15}, {-27, 18}}},  // Babylonier
+           {{{-32, 4}, {-44, 9}, {-24, 10}, {-36, 15}, {-18, 6}}},   // Slawen
+           {{{-30, 8}, {-43, 11}, {-22, 13}, {-36, 18}, {-14, 10}}}, // Maya
+           {{{-42, 8}, {-56, 8}, {-48, 14}, {-62, 13}, {-34, 14}}},  // Apaches
+           {{{-54, 8}, {-42, 4}, {-42, 14}, {-30, 12}, {-32, 3}}}}};
 
         /// Großes Schwein zeichnen
         LOADER.GetMapTexture(2160)->DrawFull(drawPt + PIG_POSITIONS[nation][0], COLOR_SHADOW);

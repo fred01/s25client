@@ -120,6 +120,15 @@ constexpr helpers::EnumArray<std::array<const char*, 55>, Nation> ship_names = {
     "Buffalo Hump", "White Eagle",  "Red Feather",  "Thunderbird",   "Running Deer",
     "Swift Arrow",  "Grey Wolf",    "Black Hawk",   "Morning Star",  "Rising Moon",
     "Silver Fox",   "Wild Mustang", "Prairie Wind", "Dancing Bear",  "Big Sky",
-    "Gila",         "Pecos",        "Rio Grande",   "Sierra Blanca", "Dragoon"}}};
+    "Gila",         "Pecos",        "Rio Grande",   "Sierra Blanca", "Dragoon"},
+   /* Chinese */
+   {"Zheng He",      "Qin Shi Huang", "Wu Zetian",      "Xu Fu",        "Fa Xian",        "Zhang Qian",  "Hong Bao",
+    "Wang Jinghong", "Ma Huan",       "Sun Tzu",        "Confucius",    "Laozi",          "Li Bai",      "Du Fu",
+    "Zhuge Liang",   "Guan Yu",       "Hua Mulan",      "Mazu",         "Guanyin",        "Nezha",       "Sun Wukong",
+    "Chang'e",       "Hou Yi",        "Nuwa",           "Pangu",        "Longwang",       "Qilin",       "Fenghuang",
+    "Jade Dragon",   "Golden Dragon", "Black Tortoise", "White Tiger",  "Vermilion Bird", "Red Lantern", "Jade Emperor",
+    "Lotus Blossom", "Plum Blossom",  "Silk Road",      "Morning Calm", "Heavenly Wind",  "Yangtze",     "Huang He",
+    "Pearl River",   "Tai Shan",      "Kunlun",         "Penglai",      "Nanjing",        "Beijing",     "Chang'an",
+    "Luoyang",       "Hangzhou",      "Quanzhou",       "Guangzhou",    "Suzhou",         "Xiamen"}}};
 
 //{"FloSoftius", "Demophobius", "Olivianus", "Spikeonius", "Nastius"};

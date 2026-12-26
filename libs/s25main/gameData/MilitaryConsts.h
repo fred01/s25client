@@ -35,16 +35,37 @@ constexpr unsigned MAX_ATTACKING_RUN_DISTANCE = 40;
 constexpr unsigned MEET_FOR_FIGHT_DISTANCE = 5;
 
 /// Besatzung in den einzelnen Militärgebäuden und nach Nation
-constexpr helpers::EnumArray<std::array<int, NUM_MILITARY_BLDS>, Nation> NUM_TROOPS = {
-  {{2, 3, 6, 9}, {2, 3, 6, 9}, {2, 3, 6, 9}, {2, 3, 6, 9}, {2, 3, 6, 9}, {2, 3, 6, 9}, {2, 3, 6, 9}, {2, 3, 6, 9}}};
+constexpr helpers::EnumArray<std::array<int, NUM_MILITARY_BLDS>, Nation> NUM_TROOPS = {{{2, 3, 6, 9},
+                                                                                        {2, 3, 6, 9},
+                                                                                        {2, 3, 6, 9},
+                                                                                        {2, 3, 6, 9},
+                                                                                        {2, 3, 6, 9},
+                                                                                        {2, 3, 6, 9},
+                                                                                        {2, 3, 6, 9},
+                                                                                        {2, 3, 6, 9},
+                                                                                        {2, 3, 6, 9}}};
 
 /// Gold in den einzelnen Militärgebäuden und nach Nation
-constexpr helpers::EnumArray<std::array<int, NUM_MILITARY_BLDS>, Nation> NUM_GOLDS = {
-  {{1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}}};
+constexpr helpers::EnumArray<std::array<int, NUM_MILITARY_BLDS>, Nation> NUM_GOLDS = {{{1, 2, 4, 6},
+                                                                                       {1, 2, 4, 6},
+                                                                                       {1, 2, 4, 6},
+                                                                                       {1, 2, 4, 6},
+                                                                                       {1, 2, 4, 6},
+                                                                                       {1, 2, 4, 6},
+                                                                                       {1, 2, 4, 6},
+                                                                                       {1, 2, 4, 6},
+                                                                                       {1, 2, 4, 6}}};
 
 /// Number of armor slots for each military building
-constexpr helpers::EnumArray<std::array<int, NUM_MILITARY_BLDS>, Nation> NUM_ARMOR = {
-  {{1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}, {1, 2, 4, 6}}};
+constexpr helpers::EnumArray<std::array<int, NUM_MILITARY_BLDS>, Nation> NUM_ARMOR = {{{1, 2, 4, 6},
+                                                                                       {1, 2, 4, 6},
+                                                                                       {1, 2, 4, 6},
+                                                                                       {1, 2, 4, 6},
+                                                                                       {1, 2, 4, 6},
+                                                                                       {1, 2, 4, 6},
+                                                                                       {1, 2, 4, 6},
+                                                                                       {1, 2, 4, 6},
+                                                                                       {1, 2, 4, 6}}};
 
 /// Radien der Militärgebäude
 inline constexpr std::array MILITARY_RADIUS{8u, 9u, 10u, 11u};
@@ -61,11 +82,12 @@ constexpr helpers::EnumArray<std::array<DrawPoint, NUM_MILITARY_BLDS>, Nation> T
    {{{-22, -37}, {-2, -51}, {20, -70}, {-46, -64}}},
    {{{-30, -33}, {5, -65}, {-1, -84}, {21, -67}}},
    {{{-34, -30}, {-1, -60}, {-5, -81}, {7, -55}}},
-   {{{-36, -37}, {-36, -43}, {-10, -84}, {13, -57}}}}};
+   {{{-36, -37}, {-36, -43}, {-10, -84}, {13, -57}}},
+   {{{-31, -28}, {-2, -56}, {-4, -77}, {12, -55}}}}};
 
 /// Offset of the troop flag per nation from the HQs origin
 constexpr helpers::EnumArray<DrawPoint, Nation> TROOPS_FLAG_HQ_OFFSET = {
-  {{-12, -102}, {-19, -94}, {-18, -112}, {20, -54}, {-33, -81}, {-31, -88}, {-26, -74}, {-10, -76}}};
+  {{-12, -102}, {-19, -94}, {-18, -112}, {20, -54}, {-33, -81}, {-31, -88}, {-26, -74}, {-10, -76}, {-24, -68}}};
 
 /// Offset of the border indicator flag per nation from the buildings origin
 constexpr helpers::EnumArray<std::array<DrawPoint, NUM_MILITARY_BLDS>, Nation> BORDER_FLAG_OFFSET = {
@@ -76,7 +98,8 @@ constexpr helpers::EnumArray<std::array<DrawPoint, NUM_MILITARY_BLDS>, Nation> B
    {{{8, -26}, {13, -36}, {-1, -59}, {-10, -61}}},
    {{{23, -9}, {24, -14}, {21, -37}, {-55, -52}}},
    {{{24, -9}, {17, -14}, {12, -36}, {-65, -43}}},
-   {{{16, -8}, {18, -10}, {10, -36}, {-60, -40}}}}};
+   {{{16, -8}, {18, -10}, {10, -36}, {-60, -40}}},
+   {{{20, -8}, {17, -12}, {13, -25}, {-68, -34}}}}};
 
 /// maximale Hitpoints der Soldaten von jedem Volk
 constexpr std::array HITPOINTS = {3, 4, 5, 6, 7};

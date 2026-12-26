@@ -62,6 +62,8 @@ BOOST_AUTO_TEST_CASE(NationSpecificJobBobs)
                < JOB_SPRITE_CONSTS[Job::Private].getBobId(Nation::Mayans));
     BOOST_TEST(JOB_SPRITE_CONSTS[Job::Scout].getBobId(Nation::Mayans)
                < JOB_SPRITE_CONSTS[Job::Private].getBobId(Nation::Apaches));
+    BOOST_TEST(JOB_SPRITE_CONSTS[Job::Scout].getBobId(Nation::Apaches)
+               < JOB_SPRITE_CONSTS[Job::Private].getBobId(Nation::Chinese));
 }
 
 // Missing initializers of tables indexed by nation are silently zero, so check them when adding a nation

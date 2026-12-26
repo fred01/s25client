@@ -130,6 +130,12 @@ class Figure:
         if "cloak" in c:
             self.cloak = empty("cloak", t, (-1.6, 0, 7.4))
             prim("cone", self.cloak, (-1.0, 0, -4.6), (1.5, 4.0, 4.8), c["cloak"], top=0.62)
+        if "banners" in c:  # four small flags on the back
+            for s, lean, z in ((-1, 48, 9), (-1, 18, 11), (1, 18, 11), (1, 48, 9)):
+                b = empty("banner", t, (-2.6, s * 0.8, 6.0))
+                b.rotation_euler = (math.radians(-s * lean), math.radians(-12), 0)
+                prim("cyl", b, (0, 0, z / 2), (0.35, 0.35, z / 2), "#f0c040")
+                prim("box", b, (-0.2, s * 1.9, z - 2.4), (0.25, 1.9, 2.2), c["banners"])
         h = self.head
         prim("ball", h, (0, 0, 2.3), (2.5, 2.45, 2.7), c["skin"])
         for s in (-1, 1):
@@ -146,6 +152,15 @@ class Figure:
             prim("box", h, (2.75, 0, 2.7), (0.25, 0.4, 1.0), hat["rim"])
             if "tip" in hat:
                 prim("cone", h, (-0.8, 0, 9.4), (1.0, 0.8, 1.3), hat["tip"], rot=(0, -25, 0))
+            if "tassel" in hat:  # plume of horsehair on the top
+                prim("ball", h, (-0.2, 0, 9.6), (1.5, 1.4, 1.9), hat["tassel"])
+                prim("ball", h, (-1.8, 0, 8.6), (1.3, 1.1, 1.5), hat["tassel"])
+            if "pheasant" in hat:  # two very long tail feathers, curved backwards
+                for s in (-1, 1):
+                    for i in range(9):
+                        a = math.radians(12 + i * 13)
+                        prim("ball", h, (-0.8 - 8 * (1 - math.cos(a)), s * (1.4 + i * 0.45), 6.5 + 8 * math.sin(a)), (1.35, 0.65, 1.35),
+                             hat["pheasant"] if i % 2 else "#fff0c0")
             if "aventail" in hat:
                 prim("cone", h, (-0.7, 0, 1.2), (2.9, 3.3, 2.2), hat["aventail"], top=0.8)
         elif hat["type"] == "fur":
@@ -157,6 +172,13 @@ class Figure:
             prim("cone", t, (-0.1, 0, 7.4), (3.0, 3.7, 1.4), hat["color"], top=0.7)
         elif hat["type"] == "band":  # head band, the head stays visible
             prim("cyl", h, (0, 0, 3.7), (2.85, 2.8, 0.75), hat["color"])
+        elif hat["type"] == "cone":  # wide straw hat
+            prim("cone", h, (0, 0, 4.9), (4.6, 4.5, 1.7), hat["color"], top=0.08)
+            prim("cyl", h, (0, 0, 3.3), (4.7, 4.6, 0.3), hat["rim"])
+        elif hat["type"] == "knot":  # head scarf with a knot of hair on the top
+            prim("cyl", h, (0, 0, 3.7), (2.85, 2.8, 0.9), hat["color"])
+            prim("ball", h, (-0.7, 0, 5.9), (1.4, 1.4, 1.5), "#181010")
+            prim("cyl", h, (-0.7, 0, 5.2), (1.5, 1.5, 0.4), hat["color"])
         elif hat["type"] == "animal":  # head of an animal worn as helmet: muzzle, ears
             prim("ball", h, (-0.2, 0, 4.0), (3.0, 3.0, 2.6), hat["color"])
             prim("ball", h, (2.4, 0, 4.6), (1.7, 1.6, 1.1), hat["rim"])
@@ -233,6 +255,16 @@ class Figure:
             prim("box", hd, (4.9, 0, 0), (3.9, 0.35, 0.95), wood)
             for s in (-1, 1):
                 prim("box", hd, (5.4, 0, s * 1.15), (3.2, 0.3, 0.4), "#e8f0f0")
+        elif w == "dao":  # broad sabre
+            prim("box", hd, (4.2, 0, 0), (3.0, 0.32, 0.75), steel)
+            prim("box", hd, (7.4, 0, 0.35), (1.3, 0.32, 0.9), steel, rot=(0, -14, 0))
+            prim("cyl", hd, (0.9, 0, 0), (0.9, 0.9, 0.25), "#d8a830", rot=rx)
+            prim("box", hd, (-1.6, 0, -0.6), (0.7, 0.35, 0.9), "#e02818")
+        elif w == "glaive":  # long shaft with a broad curved blade
+            prim("cyl", hd, (1.0, 0, 0), (0.45, 0.45, 7.0), "#a03020", rot=rx)
+            prim("box", hd, (9.4, 0, 0.3), (2.0, 0.32, 1.15), steel)
+            prim("box", hd, (11.6, 0, 0.9), (1.1, 0.32, 0.8), steel, rot=(0, -28, 0))
+            prim("ball", hd, (7.4, 0, -0.6), (0.7, 0.7, 1.0), "#e02818")
         elif w == "axe":
             prim("cyl", hd, (2.6, 0, 0), (0.45, 0.45, 4.4), wood, rot=rx)
             prim("box", hd, (6.0, 0, -1.4), (1.1, 0.35, 1.5), steel)
@@ -287,7 +319,7 @@ STAND = dict(shR=15, elR=45, sw=25, shL=25, elL=60, hipR=-8, hipL=10)
 def walk(c, i):
     ph = 2 * math.pi * i / 8
     s, k = math.sin(ph), math.cos(ph)
-    long = c["weapon"] == "spear"
+    long = c["weapon"] in ("spear", "glaive")
     p = dict(hipR=42 * s, hipL=-42 * s, kneeR=10 + 38 * max(0, k), kneeL=10 + 38 * max(0, -k), z=0.8 * abs(k), lean=6,
              shR=-24 * s + 10, elR=45, sw=82 if long else 60 + 10 * s, shL=(24 * s if "shield" not in c else 20), elL=50, cloak=14 + 6 * abs(s))
     if c["weapon"] == "bow":

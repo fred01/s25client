@@ -70,7 +70,7 @@ void nofMetalworker::Serialize(SerializedGameData& sgd) const
 void nofMetalworker::DrawWorking(DrawPoint drawPt)
 {
     constexpr helpers::EnumArray<DrawPoint, Nation> offsets = {
-      {{-11, -13}, {31, 5}, {32, 6}, {30, 10}, {28, 5}, {31, 10}, {30, 9}, {32, 6}}};
+      {{-11, -13}, {31, 5}, {32, 6}, {30, 10}, {28, 5}, {31, 10}, {30, 9}, {32, 6}, {29, 8}}};
 
     const unsigned now_id = GAMECLIENT.Interpolate(230, current_ev);
 

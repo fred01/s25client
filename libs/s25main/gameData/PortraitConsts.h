@@ -36,4 +36,7 @@ constexpr std::array Portraits{PortraitInfo{gettext_noop("Octavianus"), Resource
                                PortraitInfo{gettext_noop("Jasaw"), ResourceId("io_new"), 26},
                                PortraitInfo{gettext_noop("Cochise"), ResourceId("io_new"), 27},
                                PortraitInfo{gettext_noop("Lozen"), ResourceId("io_new"), 28},
-                               PortraitInfo{gettext_noop("Geronimo"), ResourceId("io_new"), 29}};
+                               PortraitInfo{gettext_noop("Geronimo"), ResourceId("io_new"), 29},
+                               PortraitInfo{gettext_noop("Qin Shi Huang"), ResourceId("io_new"), 30},
+                               PortraitInfo{gettext_noop("Wu Zetian"), ResourceId("io_new"), 31},
+                               PortraitInfo{gettext_noop("Zheng He"), ResourceId("io_new"), 32}};

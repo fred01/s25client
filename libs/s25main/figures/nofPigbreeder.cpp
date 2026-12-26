@@ -23,9 +23,9 @@ nofPigbreeder::nofPigbreeder(SerializedGameData& sgd, const unsigned obj_id) : n
 void nofPigbreeder::DrawWorking(DrawPoint drawPt)
 {
     constexpr helpers::EnumArray<DrawPoint, Nation> offsets = {
-      {{10, 2}, {10, 2}, {10, 2}, {10, 2}, {10, 2}, {16, 18}, {17, 19}, {17, 19}}};
+      {{10, 2}, {10, 2}, {10, 2}, {10, 2}, {10, 2}, {16, 18}, {17, 19}, {17, 19}, {17, 19}}};
     constexpr helpers::EnumArray<DrawPoint, Nation> walkstart = {
-      {{-6, -6}, {-6, -6}, {-6, -6}, {-6, -6}, {-6, -6}, {8, 8}, {8, 8}, {8, 8}}};
+      {{-6, -6}, {-6, -6}, {-6, -6}, {-6, -6}, {-6, -6}, {8, 8}, {8, 8}, {8, 8}, {8, 8}}};
 
     unsigned max_id = 240;
     int now_id = GAMECLIENT.Interpolate(max_id, current_ev);

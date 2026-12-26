@@ -21,17 +21,16 @@ nofMiner::nofMiner(SerializedGameData& sgd, const unsigned obj_id) : nofWorkman(
 void nofMiner::DrawWorking(DrawPoint drawPt)
 {
     constexpr helpers::EnumArray<std::array<DrawPoint, 4>, Nation>
-      offsets = // work animation offset per nation and (granite, coal, iron, gold)
-      {{
-        {{{5, 3}, {5, 3}, {5, 3}, {5, 3}}},     // africans
+      offsets =                                 // work animation offset per nation and (granite, coal, iron, gold)
+      {{{{{5, 3}, {5, 3}, {5, 3}, {5, 3}}},     // africans
         {{{4, 1}, {4, 1}, {4, 1}, {4, 1}}},     // japanese
         {{{9, 4}, {9, 4}, {9, 4}, {9, 4}}},     // romans
         {{{10, 3}, {10, 3}, {10, 3}, {10, 3}}}, // vikings
         {{{8, 3}, {8, 3}, {8, 3}, {8, 3}}},     // babylonians
         {{{15, 8}, {11, 5}, {10, 4}, {12, 6}}}, // slavs
         {{{10, 4}, {9, 4}, {10, 4}, {9, 3}}},   // mayans
-        {{{8, 2}, {9, 2}, {9, 2}, {9, 2}}}      // apaches
-      }};
+        {{{8, 2}, {9, 2}, {9, 2}, {9, 2}}},     // apaches
+        {{{9, 2}, {9, 2}, {9, 2}, {9, 2}}}}};
     const unsigned mineIdx = rttr::enum_cast(workplace->GetBuildingType()) - rttr::enum_cast(BuildingType::GraniteMine);
     RTTR_Assert(mineIdx < offsets.size());
 

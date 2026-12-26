@@ -240,6 +240,11 @@ def flag(kind, step):
                 if g < 0.12:
                     dr.line((px, y0 + hh * s * (0.2 + g), px, y0 + hh * s * 0.72), fill=(255, 255, 255, 255))
                     dr.line((px, y0 + hh * s * 0.66, px, y0 + hh * s * 0.8), fill=(30, 20, 16, 255))
+            elif FLAGS["emblem"] == "coin" and 0.16 < f < 0.52:  # golden coin with a square hole
+                g = np.sqrt(max(0, 1 - ((f - 0.34) / 0.18) ** 2)) * 0.26
+                hole = 0.09 if abs(f - 0.34) < 0.06 else 0
+                for s0 in (-1, 1):
+                    dr.line((px, y0 + hh * s * (0.5 + s0 * hole), px, y0 + hh * s * (0.5 + s0 * max(g, hole))), fill=(250, 200, 60, 255))
             elif FLAGS["emblem"] == "sun" and 0.18 < f < 0.48:  # golden sun
                 g = np.sqrt(max(0, 1 - ((f - 0.33) / 0.15) ** 2)) * 0.2
                 dr.line((px, y0 + hh * s * (0.5 - g), px, y0 + hh * s * (0.5 + g)), fill=(250, 200, 60, 255))

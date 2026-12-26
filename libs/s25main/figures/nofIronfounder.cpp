@@ -21,7 +21,7 @@ nofIronfounder::nofIronfounder(SerializedGameData& sgd, const unsigned obj_id) :
 void nofIronfounder::DrawWorking(DrawPoint drawPt)
 {
     const helpers::EnumArray<DrawPoint, Nation> offsets = {
-      {{-22, 12}, {-23, 3}, {-19, 8}, {-18, 4}, {-33, 7}, {-35, 15}, {-26, 17}, {-22, 14}}};
+      {{-22, 12}, {-23, 3}, {-19, 8}, {-18, 4}, {-33, 7}, {-35, 15}, {-26, 17}, {-22, 14}, {-24, 13}}};
 
     unsigned now_id = GAMECLIENT.Interpolate(272, current_ev);
 
