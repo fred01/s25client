@@ -364,6 +364,9 @@ install(DIRECTORY "data/RTTR" DESTINATION "${RTTR_DATADIR}"
         PATTERN ".*" EXCLUDE
 )
 
+# Own maps, next to those of the MAPS submodule
+install(DIRECTORY "data/maps/" DESTINATION "${RTTR_DATADIR}/RTTR/MAPS/NEW")
+
 # Documentation. TODO: Avoid recursive entries?
 if(NOT WIN32)
     install(DIRECTORY "data/RTTR/texte/" DESTINATION "${RTTR_DOCDIR}" FILES_MATCHING PATTERN "*.txt")

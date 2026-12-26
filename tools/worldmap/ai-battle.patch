@@ -1,0 +1,36 @@
+--- a/extras/ai-battle/HeadlessGame.cpp
++++ b/extras/ai-battle/HeadlessGame.cpp
+@@ -8,6 +8,9 @@
+ #include "PlayerInfo.h"
+ #include "Savegame.h"
+ #include "factories/AIFactory.h"
++#include "RttrForeachPt.h"
++#include "buildings/noBuilding.h"
++#include "gameData/BuildingConsts.h"
+ #include "network/PlayerGameCommands.h"
+ #include "world/GameWorld.h"
+ #include "world/MapLoader.h"
+@@ -113,6 +116,14 @@
+             player->RunGF(em_.GetCurrentGF(), isnfw);
+ 
+         game_.RunGF();
++        if(em_.GetCurrentGF() % 4000 == 0)
++        {
++            RTTR_FOREACH_PT(MapPoint, world_.GetSize())
++            {
++                if(const auto* b = world_.GetSpecObj<noBuilding>(pt))
++                    std::printf("BLD %u %u %u %s\n", em_.GetCurrentGF(), pt.x, pt.y, BUILDING_NAMES[b->GetBuildingType()]);
++            }
++        }
+ 
+         if(replay_.IsRecording())
+             replay_.UpdateLastGF(em_.GetCurrentGF());
+@@ -248,7 +259,7 @@
+             case AI::Type::Dummy:
+             default: pi.name = "Dummy " + std::to_string(ret.size()); break;
+         }
+-        pi.nation = Nation::Romans;
++        { constexpr Nation nats[] = {Nation::Romans, Nation::Vikings, Nation::Slavs, Nation::Babylonians, Nation::Africans, Nation::Japanese, Nation::Mayans, Nation::Apaches}; pi.nation = nats[ret.size() % 8]; }
+         pi.team = Team::None;
+         pi.color = PLAYER_COLORS[ret.size() % PLAYER_COLORS.size()];
+         ret.push_back(pi);

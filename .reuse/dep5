@@ -26,3 +26,11 @@ License: CC0-1.0
 Files: tools/nations/*
 Copyright: 2005 - 2026 Settlers Freaks <sf-team at siedler25.org>
 License: GPL-2.0-or-later
+
+Files: data/maps/*
+Copyright: 2005 - 2026 Settlers Freaks <sf-team at siedler25.org>
+License: GPL-2.0-or-later
+
+Files: tools/worldmap/*
+Copyright: 2005 - 2026 Settlers Freaks <sf-team at siedler25.org>
+License: GPL-2.0-or-later
